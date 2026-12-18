@@ -189,6 +189,9 @@ def build():
         f = board.FindFootprintByReference(h)
         if f:
             pl.rects.append(pl.bbox(f))
+            f.SetBoardOnly(True)               # mechanical holes: no schematic symbol, not in BOM/CPL
+            f.SetExcludedFromBOM(True)
+            f.SetExcludedFromPosFiles(True)
     return board, comps, pins, pl
 
 
@@ -208,9 +211,9 @@ REGIONS = {
     "/Comms/": (36, 56, 58, 76.5),
     "/Digital Outputs/": (54, 54, 170, 76.5),
     "/Digital Inputs/": (0.5, 8, 207.5, 37),
-    "/MCU/": (56, 36.5, 140, 62),
-    "/Data Flash/": (56, 36.5, 100, 62),
-    "/Front Link & Debug/": (110, 36.5, 165, 62),
+    "/MCU/": (100, 36.5, 160, 62),
+    "/Data Flash/": (56, 36.5, 125, 62),
+    "/Front Link & Debug/": (56, 36.5, 122, 62),
     "/Ethernet/": (150, 36.5, 207.5, 76.5),
 }
 
@@ -275,7 +278,27 @@ def place_all(board, comps, pins, pl):
             pl.place(cc, outx[m] + 2.6, 71.5, 90)
 
     # --- anchor ICs
-    pl.place("U201", 100, 47, 0)          # MCU, centre of the board
+    # MCU next to the PHY, rotated so its RMII pins (left side PC1/PA1/PA2 -> bottom-right corner, bottom side
+    # PA5/PA7/PC4/PC5 -> right side, right side PB12/PB15 -> top-right corner) face the LAN8742A: RMII ~40 mm
+    pl.place("U201", 132, 48, 90)
+    # crystals right at their oscillator pins, before the decouplers claim the space (HSE: PH0/PH1 = 12/13,
+    # LSE: PC14/PC15 = 8/9), 3.5 mm outside the pad row
+    u = pl.pads("U201")
+    ucx, ucy = 132, 48
+    for xtal, pa, pb in (("Y201", "12", "13"), ("Y202", "8", "9")):
+        (xa, ya), (xb, yb) = [(x, y) for (n, _, x, y) in u if n == pa][0], [(x, y) for (n, _, x, y) in u if n == pb][0]
+        mx, my = (xa + xb) / 2, (ya + yb) / 2
+        dx, dy = mx - ucx, my - ucy
+        m = max(abs(dx), abs(dy))
+        assert pl.near(xtal, mx + 3.5 * dx / m, my + 3.5 * dy / m, REGIONS["/MCU/"], rots=(0, 90)), xtal
+        # its load caps next to the crystal pads, further out
+        for (num, net, px, py) in pl.pads(xtal):
+            if not net or net == "GND":
+                continue
+            caps = [r for r in by_sheet(comps, "/MCU/") if r.startswith("C") and r not in pl.placed
+                    and net in signets[r]]
+            for c in caps:
+                assert pl.near(c, px + 2.0 * dx / m, py + 2.0 * dy / m, REGIONS["/MCU/"]), c
     pl.place("U301", 184, 50, 0)          # PHY above the RJ45
     pl.place("U101", 24, 50, 0)           # buck: pins 1-4 left (BOOT VIN EN RT), 5-8 right (FB COMP GND SW)
     # hot loop per TI SLVSAD9 layout example: Cin at VIN/GND, catch diode at SW, L right of the IC

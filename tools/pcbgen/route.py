@@ -94,10 +94,10 @@ def main():
                     if z.GetNetname() == a.trace_net:
                         tmp.Remove(z)
             assert pcbnew.ExportSpecctraDSN(tmp, dsn)
-            if split:                                            # private-net stubs/vias: fixed, never moved
-                txt = open(dsn).read()
-                txt = re.sub(r"(\(net " + re.escape(split) + r"__\d+\)\s*)\(type route\)", r"\1(type fix)", txt)
-                open(dsn, "w").write(txt)
+            # everything already on the board (fanout stubs/vias, pre-routed critical nets) is fixed:
+            # Freerouting routes around it and never rips it up
+            txt = open(dsn).read()
+            open(dsn, "w").write(txt.replace("(type route)", "(type fix)"))
             with open(os.path.join(td, "freerouting.log"), "w") as log:
                 subprocess.run(["java", "-jar", JAR, "--gui.enabled=false", "-de", dsn, "-do", ses,
                                 "--router.autorouter.max_passes=" + str(a.passes),

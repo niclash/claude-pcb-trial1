@@ -42,8 +42,8 @@ def d_seg(x, y, s):
 
 def main():
     board = pcbnew.LoadBoard(PCB)
-    if any(t.GetClass() == "PCB_TRACK" for t in board.GetTracks()):
-        raise SystemExit("board already has tracks - fanout is for the unrouted board")
+    if any(t.GetClass() == "PCB_TRACK" and t.GetNetname() in NETS for t in board.GetTracks()):
+        raise SystemExit("board already has plane-net tracks - fanout already done?")
     edge = board.GetBoardEdgesBoundingBox()
     ex0, ey0, ex1, ey1 = TO(edge.GetLeft()) + 0.6, TO(edge.GetTop()) + 0.6, TO(edge.GetRight()) - 0.6, TO(edge.GetBottom()) - 0.6
     pads = []                    # (net, box, is_tht, layer-is-front)
@@ -53,6 +53,12 @@ def main():
             pads.append((p.GetNetname(), pbox(p), tht, p.IsOnLayer(pcbnew.F_Cu)))
     vias, stubs = [], []          # (net, x, y), (net, ((x0,y0),(x1,y1)))
     netinfo = {n: board.FindNet(n) for n in NETS}
+    for t in board.GetTracks():               # pre-routed critical nets are obstacles too
+        if t.GetClass() == "PCB_VIA":
+            vias.append((t.GetNetname(), TO(t.GetPosition().x), TO(t.GetPosition().y), TO(t.GetWidth(pcbnew.F_Cu))))
+        elif t.GetLayer() == pcbnew.F_Cu:
+            stubs.append((t.GetNetname(), ((TO(t.GetStart().x), TO(t.GetStart().y)), (TO(t.GetEnd().x), TO(t.GetEnd().y))),
+                          TO(t.GetWidth())))
 
     def clr(net):
         return 0.3 if net in HV_NETS else CLR
