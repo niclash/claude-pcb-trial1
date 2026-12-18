@@ -1,6 +1,6 @@
 # Office IO Controller – Development Plan
 
-Status: **Rev 0.6 – both boards placed; next: routing**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-18
+Status: **Rev 0.7 – both boards routed, DRC clean, JLCPCB files generated; next: review and order**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-19
 Scope: in-house, one-off, internal network only. Not a CE-marked product.
 
 Companion files:
@@ -128,7 +128,7 @@ firmware/               pinout.csv (→ .ioc), firmware
 mechanical/             enclosure and terminal-guard dimensions
 production/             JLCPCB outputs (generated into production/out/)
 docs/                   this plan, bom-v0.csv
-tools/                  check_pinout.py
+tools/                  check_pinout.py, check_all.sh, export_jlc.sh, schgen/ and pcbgen/ generators
 ```
 
 ## 8. Phases
@@ -137,8 +137,8 @@ tools/                  check_pinout.py
    - Firmware can start now on a **NUCLEO-H563ZI** (same MCU family, same LAN8742A).
 3. ~~Schematics~~ ✔ 2026-12-18. See section 11.
 4. ~~Placement~~ ✔ 2026-12-18. See section 12.
-5. **Routing** ← next: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
-6. **Order**: JLCPCB PCBA, with the THT parts hand-soldered.
+5. ~~Routing~~ ✔ 2026-12-19. See section 13.
+6. **Order** ← next: review the layout, close the open items in section 10 and 13, then JLCPCB PCBA with the THT parts hand-soldered.
 7. **Bring-up**: 24 V power → SWD → Ethernet ping → flash → DI/DO → RS-485 → USB. Then a soak test.
 
 ## 9. Firmware-relevant decisions
@@ -194,3 +194,47 @@ Also to check:
   - Cut-outs in the front cover for the USB-C port, plus light windows or a clear cover for the LEDs.
   - RESET and BOOT are only reachable with the cover off. That is acceptable, because SWD is the main programming path.
   - Check the terminal pad-row position (5.7 mm from the edge) against the DWG before ordering.
+
+## 13. Routing (2026-12-19)
+- **Main board** is rebuilt from the scaffold by `tools/pcbgen/build_main.sh --route`, about 25 minutes:
+  1. `place_main.py`: placement. The MCU is now at x=158 next to the PHY, rotated 90°.
+     The PHY is rotated 180° so its MDI pins face the RJ45.
+     Explicitly placed: crystals with their load caps, MDI terminations in a row, and the buck hot loop with L101's SW pad next to the IC.
+  2. `preroute.py`: critical short nets are drawn on F.Cu before anything else (straight or 45° dogleg, A* fallback):
+     buck SW/BOOT/FB/COMP, both crystals, VCAP, PHY clock and bias, MDI, and the DO fault wire-OR.
+  3. `fanout.py`: a via (or a stub into the exposed pad) for every GND/+3V3 SMD pad.
+  4. `route.py`: Freerouting 2.6.0. The pre-routed nets are exported as fixed and restored after the SES import.
+     +3V3 is routed with tracks; the In2 pour is extra copper, not the connection.
+  5. `sync_fields.py`, `silk.py`.
+- Result:
+  - DRC with schematic parity: 0 errors, 0 unconnected. 643 vias, 8.3 m of track.
+  - In1 is an unbroken GND plane; signals use F.Cu, B.Cu and In2.
+
+  | Net group | Length | Vias |
+  |---|---|---|
+  | Buck SW node | 15.6 mm | 0 |
+  | HSE / LSE crystal | 7–11 mm | 0 |
+  | PHY crystal | 9–17 mm | 0 |
+  | REF_CLK (PHY → MCU) | 16 mm | 2 |
+  | RMII data/control | 16–29 mm | 0–3 |
+  | MDI (PHY → jack) | 16–26 mm | 0 (1 on RXP) |
+  | USB D+/D− (MCU → J801) | 38 / 38 mm | 2 / 1 |
+- **Front board**: routed earlier with GND pours on both sides. DRC: 0 errors, 0 unconnected.
+- Rules:
+  - Main board minimum track 0.10 mm. Freerouting necks down to 0.115 mm at two DI8 segments by U201 pin 89. JLCPCB 4-layer minimum is 0.09 mm.
+  - Thermal relief: 1 spoke minimum on both boards.
+- `tools/export_jlc.sh` writes into `production/out/<board>/`:
+  - Gerbers and drill files, zipped.
+  - A JLCPCB-format BOM and CPL.
+  - `hand-solder.txt`, listing parts without an LCSC number.
+  - The export is gated on a DRC run.
+  - Current totals: main board 263 parts in 53 BOM lines, front board 92 parts in 47 lines.
+- Accepted warnings (silk only):
+  - The J101/J701 outlines abut by design.
+  - The J50x pin-1 marks sit near the TVS pads.
+  - 115 small designators on the main board are hidden for lack of room.
+- Open items before ordering:
+  - Check the CPL rotations in JLCPCB's placement preview, especially the QFNs, the TQFP and the SOT-23s.
+  - J202 (front board) is now about 3 × 8 mm off J801. The keyed 1:1 ribbon absorbs that.
+  - LCSC numbers for the HR911105A, SM712 and 22 µH inductor. Until then they are hand-soldered.
+  - A visual review of the main-board copper in KiCad, especially the 24 V distribution and the In2 +3V3 pour fragments.
