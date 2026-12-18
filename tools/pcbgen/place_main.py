@@ -111,7 +111,7 @@ class Placer:
 
     _offs = None
 
-    def near(self, ref, tx, ty, region, rots=(0, 90), maxr=30.0, step=0.5):
+    def near(self, ref, tx, ty, region, rots=(0, 90), maxr=30.0, step=0.5, gap=0.25):
         """Place ref at the free spot closest to (tx, ty) inside region."""
         if Placer._offs is None:
             n = int(maxr / step)
@@ -124,7 +124,7 @@ class Placer:
                 x0, y0 = tx + dx - w / 2, ty + dy - h / 2
                 if x0 < rx0 or y0 < ry0 or x0 + w > rx1 or y0 + h > ry1:
                     continue
-                if self.free((x0, y0, x0 + w, y0 + h)):
+                if self.free((x0, y0, x0 + w, y0 + h), gap):
                     self.place(ref, x0 + ox, y0 + oy, r)
                     return True
         return False
@@ -210,6 +210,10 @@ REGIONS = {
     "/Front Link & Debug/": (110, 36.5, 165, 62),
     "/Ethernet/": (150, 36.5, 207.5, 76.5),
 }
+
+
+# extra courtyard spacing where autorouting needs channels (the PHY's 0.5 mm QFN is ringed by passives)
+GAPS = {"/Ethernet/": 1.2}
 
 
 def place_all(board, comps, pins, pl):
@@ -373,7 +377,7 @@ def place_all(board, comps, pins, pl):
             tx, ty = target(r, sheet)
             rg = REGIONS[sheet]                       # pulled toward an off-sheet partner: clamp into the region
             tx, ty = min(max(tx, rg[0] + 2), rg[2] - 2), min(max(ty, rg[1] + 2), rg[3] - 2)
-            if not pl.near(r, tx, ty, REGIONS[sheet]):
+            if not pl.near(r, tx, ty, REGIONS[sheet], gap=GAPS.get(sheet, 0.25)):
                 raise SystemExit(f"no room for {r} on {sheet} near ({tx:.1f}, {ty:.1f})")
     missing = [r for r in comps if r not in pl.placed]
     assert not missing, missing
