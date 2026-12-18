@@ -1,10 +1,11 @@
 # Office IO Controller – Development Plan
 
-Status: **Rev 0.4 – components selected, pinout validated, ready for schematics**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-18
+Status: **Rev 0.5 – schematics complete (both boards), verified; next: PCB placement**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-18
 Scope: in-house, one-off, internal network only. Not a CE-marked product.
 
 Companion files:
-- `docs/bom-v0.csv`: BOM with LCSC part numbers and a stock snapshot
+- `docs/bom-main.csv`, `docs/bom-front.csv`: BOMs exported from the schematics
+- `docs/bom-v0.csv`: the component-selection record, with alternatives and a stock snapshot
 - `firmware/pinout.csv`: MCU pin assignment, checked by `tools/check_pinout.py`
 - `mechanical/README.md`: enclosure and terminal-guard dimensions
 
@@ -100,15 +101,16 @@ TG508P guards have **9 positions** each, so a side holds 36. The TGRJ45 guard ha
 
 | Edge | Contents | Used / available |
 |---|---|---|
-| Top (inputs) | IN1..16 + 24V_SW ×16 (pairs) | **32 / 36** |
-| Bottom (power, comms, outputs) | +24V ×2, 0V ×2, FE · RS-485 A, B, 0V, SHLD · OUT1..16 · 0V ×4 · RJ45 | **29 / 32** + RJ45 |
+| Top (inputs) | J501–J504: IN_n + 24V_SWg pairs, one guard per group of 4 | **32 / 36** |
+| Bottom (power, comms, outputs) | guard 1: J101 +24V ×2, 0V ×2, FE + J701 RS-485 A, B, 0V, SHLD · guard 2: J601 OUT1–8 + 0V · guard 3: J602 OUT9–16 + 0V · guard 4: RJ45 | **27 / 27** + RJ45 |
 
 Terminals: KF128-5.08 2P/3P interlocking (C474952 / C474953). Check the screw position and height against the guard before placement.
 
 ## 5. MCU pinout
 Defined in `firmware/pinout.csv`. Running `python3 tools/check_pinout.py` validates it against KiCad's STM32H563 pin data (alternate functions, duplicates, EXTI lines).
-- **Result: 76 of 80 GPIO used** (the 4 crystal pins included). Free pins: PA3, PC3, PE6, PC13.
-- DI1–16 take EXTI0–15, one line each. As a consequence, every other input is polled: PHY_NINT and DO_FAULT.
+- **Result: 78 of 80 GPIO used** (the 4 crystal pins included). Free pins: PC13, PD14.
+- DI1–16 take EXTI0–15, one line each. As a consequence, DO_FAULT1–4 (one wire-OR per driver chip) are polled.
+- The PHY has no interrupt line: in REF_CLK-out mode its nINT pin is the 50 MHz REFCLKO.
 - Create the STM32CubeMX `.ioc` from this table when firmware starts. Check the clock tree and peripheral configuration there.
 
 ## 6. JLCPCB specifics
@@ -133,8 +135,8 @@ tools/                  check_pinout.py
 1. ~~Requirements freeze~~ ✔ 2026-12-18
 2. ~~Component selection~~ ✔ 2026-12-18. BOM v0 and the validated pinout are done. A few passive and connector part numbers are marked VERIFY.
    - Firmware can start now on a **NUCLEO-H563ZI** (same MCU family, same LAN8742A).
-3. **Schematics** ← next. Main board in this order: power, MCU, flash, Ethernet, inputs, outputs, comms, front link. Then the front board. ERC, then a review.
-4. **Placement**: terminals on the guard grid, then the RJ45, then the zones.
+3. ~~Schematics~~ ✔ 2026-12-18. See section 11.
+4. **Placement** ← next: terminals on the guard grid, then the RJ45, then the zones.
 5. **Routing**: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
 6. **Order**: JLCPCB PCBA, with the THT parts hand-soldered.
 7. **Bring-up**: 24 V power → SWD → Ethernet ping → flash → DI/DO → RS-485 → USB. Then a soak test.
@@ -144,11 +146,29 @@ tools/                  check_pinout.py
 - Logging: every DI/DO transition, about 100–1000 per day. That is ≤ 32 KB/day, so the 16 MB ring buffer holds more than a year and flash wear is negligible.
 - DI events come from EXTI interrupts with software debounce. PHY and DO faults are polled.
 
-## 10. Open items (resolved during schematics)
-Part numbers still to choose, each marked VERIFY in `bom-v0.csv`:
-- RJ45 with magnetics; it must fit the 17.5 mm TGRJ45 opening.
-- Reverse-polarity P-FET.
-- RS-485 TVS.
-- IDC header, SWD header and LEDs.
+## 10. Open items
+These are the BOM lines without an LCSC number:
+- LCSC numbers for the HR911105A, SM712 and the 22 µH inductor.
+- Terminals and headers, hand-soldered.
 
-Also to check: load capacitance of both crystals, and whether the KF128 terminals fit the guards.
+Also to check:
+- The crystals' load capacitance: 15 pF / 12 pF assumed.
+- The STM32H5 VCAP value (2 × 2.2 µF used).
+- The TS-1187A pad fit against the TL3342 footprint.
+- KF128 terminal fit in the guards.
+- Reverse polarity now uses an SS210 series Schottky (about 0.6 W at 1 A): give it a copper pour.
+
+## 11. Schematics (2026-12-18)
+- `hardware/main-board`: 8 sheets, about 300 parts. `hardware/front-board`: 2 sheets, 40 status LEDs on 5× 74HC595, USB-C and buttons.
+- The sheets were bootstrapped by `tools/schgen` (Python). Pins are connected with net labels, so there are no wires.
+  - **From now on, edit them in KiCad.** Re-running the generators overwrites hand edits.
+- Verification, all clean as of the commit:
+  - Every intended pin connection is checked against KiCad's own netlist export: 930 on the main board, 289 on the front board.
+  - ERC reports 0 errors and 0 warnings on both boards.
+  - No single-pin nets, and every footprint exists.
+  - The ribbon pin-out is identical on both boards.
+- `tools/check_all.sh` runs the pinout check, the link check and ERC on both boards, and exports the BOMs.
+- Key values:
+  - Buck: RT 240 k (404 kHz), FB 47 k / 15 k (3.307 V), UVLO 560 k / 43 k (16.2 V on, 14.3 V off), compensation 5.6 k + 22 n ∥ 150 p, L 22 µH.
+  - Outputs: R_CL 3.9 k, about 510 mA limit per channel.
+  - Inputs: switching threshold about 13 V at about 2.7 mA.

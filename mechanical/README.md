@@ -24,8 +24,12 @@ Sources (download again if needed; not stored here):
 Screw hole centre: 5.81 mm from the outer edge of the guard (TG508P). Each terminal's screw axis must line up with this.
 
 ## Terminal allocation
-- **Top edge** (4 × TG508P = 36 positions): IN1..IN16 + 24V_SW pairs = 32. 4 positions are spare.
-- **Bottom edge** (3 × TG508P + TGRJ45 = 27 + 5 = 32 positions): +24V, +24V, 0V, 0V, FE, RS-485 A, B, 0V, SHLD, OUT1..16, 0V ×4 = 29. 3 positions are spare. The RJ45 sits in the TGRJ45 segment.
+- **Top edge** (4 × TG508P = 36 positions): J501–J504, one 8-pole block per guard (IN_n / 24V_SWg pairs). The 9th position of each guard is empty.
+- **Bottom edge** (3 × TG508P + TGRJ45):
+  - Guard 1: J101 (+24V, +24V, 0V, 0V, FE) and J701 (RS-485 A, B, 0V, SHLD).
+  - Guard 2: J601 (OUT1–8, 0V).
+  - Guard 3: J602 (OUT9–16, 0V).
+  - Guard 4: the RJ45. Its 5 screw positions are unused.
 
 ## To do before PCB placement
 1. Build a simple KiCad 3D model (box plus the guard hole grid) or a Cmts.User overlay from the DWG. Then place the terminal footprints on the exact guard grid.
