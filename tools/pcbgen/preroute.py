@@ -20,11 +20,15 @@ NETS = [
     "/Power/BUCK_SW", "/Power/BUCK_BOOT",                                # buck switch node and boot cap
     "/MCU/HSE_IN", "/MCU/HSE_OUT", "/MCU/LSE_IN", "/MCU/LSE_OUT",        # crystals: short, no vias
     "/MCU/VCAP1", "/MCU/VCAP2",                                          # core regulator caps
-    "/Ethernet/PHY_REFCLKO",
+    "/Ethernet/PHY_REFCLKO", "/Ethernet/PHY_XI", "/Ethernet/PHY_XO", "/Ethernet/PHY_RBIAS",
     "/Ethernet/MDI_TXP", "/Ethernet/MDI_TXN", "/Ethernet/MDI_RXP", "/Ethernet/MDI_RXN",
+    "DO13", "DO14", "DO15", "DO16",                                      # U604 <-> MCU corner (congested),
+    "DO_FAULT1", "DO_FAULT2", "DO_FAULT3", "DO_FAULT4",                  # before ST1-4 wire-OR / fault line
     "/Power/BUCK_FB", "/Power/BUCK_COMP", "/Power/BUCK_COMP_RC", "/Power/BUCK_EN", "/Power/BUCK_RT",
 ]
 TO, MM = pcbnew.ToMM, pcbnew.FromMM
+MAX_LINK = 15.0          # mm: only short local links are pre-routed ...
+LONG_OK = {"DO13": 30.0, "DO14": 30.0, "DO15": 30.0, "DO16": 30.0, "DO_FAULT4": 30.0}   # ... except these
 
 
 def d_box(x, y, b):
@@ -85,9 +89,7 @@ def main():
         np_, ns, nv = near
         for (n, bx) in np_:
             if n == net:
-                if d_box(x, y, bx) == 0:
-                    return True                      # inside own-net pad copper: always fine
-                continue
+                continue                             # own-net copper; other nets are still checked below
             if d_box(x, y, bx) < w / 2 + clr:
                 return False
         for (n, p, q, w2) in ns:
@@ -98,7 +100,9 @@ def main():
                 return False
         return True
 
-    def astar(net, a, b, w, clr, step=0.1, margin=4.0):
+    def astar(net, a, b, w, clr, step=0.1, margin=6.0):
+        """Starts from every free grid cell inside pad a, ends on any free cell inside pad b (so fine-pitch
+        pads are never missed by grid alignment); the end points are joined to the pad centres."""
         """8-connected grid search on F.Cu in a window around a-b; returns a list of segments or None."""
         import heapq
         x0, y0 = min(a[0], b[0]) - margin, min(a[1], b[1]) - margin
@@ -110,7 +114,10 @@ def main():
                 [(n, vx, vy, r) for (n, vx, vy, r) in vias if inwin((vx - r, vy - r, vx + r, vy + r))])
         nx, ny = int((x1 - x0) / step), int((y1 - y0) / step)
         to_xy = lambda i, j: (x0 + i * step, y0 + j * step)
-        si, sj = round((a[0] - x0) / step), round((a[1] - y0) / step)
+        cells = lambda bx: [(i, j) for i in range(int((bx[0] - x0) / step), int((bx[2] - x0) / step) + 2)
+                            for j in range(int((bx[1] - y0) / step), int((bx[3] - y0) / step) + 2)
+                            if d_box(*to_xy(i, j), bx) == 0]
+        starts, goals = cells(a[3]), set(cells(b[3]))
         gi, gj = round((b[0] - x0) / step), round((b[1] - y0) / step)
         ok = {}
 
@@ -120,26 +127,28 @@ def main():
             return ok[(i, j)]
         dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
         h = lambda i, j: math.hypot(i - gi, j - gj)
-        openq = [(h(si, sj), 0.0, si, sj, -1)]
-        came, cost = {}, {(si, sj, -1): 0.0}
+        openq = [(h(i, j), 0.0, i, j, -1) for (i, j) in starts]
+        heapq.heapify(openq)
+        came, cost = {}, {(i, j, -1): 0.0 for (i, j) in starts}
         while openq:
             f, g, i, j, d = heapq.heappop(openq)
-            if (i, j) == (gi, gj):
+            if (i, j) in goals:
                 path = [(i, j)]
                 key = (i, j, d)
                 while key in came:
                     key = came[key]
                     path.append(key[:2])
                 path.reverse()
-                pts = [to_xy(*path[0])]          # keep only the corners
+                pts = [to_xy(*path[0])]          # keep only the corners (pad centres added below)
                 for k in range(1, len(path) - 1):
                     d1 = (path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1])
                     d2 = (path[k + 1][0] - path[k][0], path[k + 1][1] - path[k][1])
                     if d1 != d2:
                         pts.append(to_xy(*path[k]))
                 pts.append(to_xy(*path[-1]))
-                pts[0], pts[-1] = a[:2], b[:2]
-                return [(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]
+                pts = [a[:2]] + pts + [b[:2]]    # inside own pads: the joins to the centres are covered
+                segs_ = [(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]
+                return [s_ for s_ in segs_ if math.hypot(s_[1][0] - s_[0][0], s_[1][1] - s_[0][1]) > 1e-6]
             if g > cost.get((i, j, d), 1e18):
                 continue
             for k, (di, dj) in enumerate(dirs):
@@ -161,8 +170,11 @@ def main():
             continue
         w, clr = nc(net)
         clr = max(clr, 0.2)
-        pts = [(TO(p.GetPosition().x), TO(p.GetPosition().y), f"{p.GetParentFootprint().GetReference()}-{p.GetNumber()}")
-               for p in board.GetPads() if p.GetNetname() == net and p.IsOnLayer(pcbnew.F_Cu)]
+        def box(p):
+            bb = p.GetBoundingBox()
+            return (TO(bb.GetLeft()), TO(bb.GetTop()), TO(bb.GetRight()), TO(bb.GetBottom()))
+        pts = [(TO(p.GetPosition().x), TO(p.GetPosition().y), f"{p.GetParentFootprint().GetReference()}-{p.GetNumber()}",
+                box(p)) for p in board.GetPads() if p.GetNetname() == net and p.IsOnLayer(pcbnew.F_Cu)]
         # Prim's minimum spanning tree
         tree, rest, edges = [pts[0]], pts[1:], []
         while rest:
@@ -172,6 +184,8 @@ def main():
             rest.remove(b)
         for a, b in edges:
             dx, dy = b[0] - a[0], b[1] - a[1]
+            if math.hypot(dx, dy) > LONG_OK.get(net, MAX_LINK):   # long links belong to the autorouter
+                continue
             # straight, then the two 45-degree doglegs (diagonal first / straight first)
             d = min(abs(dx), abs(dy))
             sx, sy = math.copysign(d, dx), math.copysign(d, dy)

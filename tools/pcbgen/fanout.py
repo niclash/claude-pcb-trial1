@@ -76,7 +76,7 @@ def main():
             if math.hypot(x - vx, y - vy) < (r + d / 2 + (CLR if n != net else 0.05)):
                 return False
         for (n, s, w) in stubs:
-            if n != net and d_seg(x, y, s) < r + w / 2 + CLR:
+            if n != net and d_seg(x, y, s) < r + w / 2 + max(CLR, clr(n)):
                 return False
         return True
 
@@ -95,7 +95,7 @@ def main():
                 if n != net and math.hypot(x - vx, y - vy) < d / 2 + sw / 2 + CLR:
                     return False
             for (n, s, w) in stubs:
-                if n != net and d_seg(x, y, s) < sw / 2 + w / 2 + CLR:
+                if n != net and d_seg(x, y, s) < sw / 2 + w / 2 + max(CLR, clr(n)):
                     return False
         return True
 
@@ -125,11 +125,19 @@ def main():
             half = (pb[2] - pb[0]) / 2 if ux else (pb[3] - pb[1]) / 2
             dirs = [(-ux, -uy), (ux, uy)] if inward_first else [(ux, uy), (-ux, -uy)]
             dirs += [(uy, ux), (-uy, -ux)]                                # sideways as a last resort
+            ep = [q for q in fp.Pads() if d_box(cx, cy, pbox(q)) == 0 and q.GetNetname() == net] if has_ep else []
             jobs.append(dict(name=f"{fp.GetReference()}-{p.GetNumber()}", ref=fp.GetReference(), net=net,
-                             pb=pb, px=px, py=py, half=half, dirs=dirs))
+                             pb=pb, px=px, py=py, half=half, dirs=dirs, ep=pbox(ep[0]) if ep else None))
 
     def place(job):
         net, pb, px, py = job["net"], job["pb"], job["px"], job["py"]
+        if job["ep"]:                         # same-net exposed pad: a short stub into it, no via
+            e = job["ep"]
+            ex, ey = min(max(px, e[0] + 0.15), e[2] - 0.15), min(max(py, e[1] + 0.15), e[3] - 0.15)
+            if stub_ok(net, pb, px, py, ex, ey, SMALL_STUB_W):
+                job["via"], job["stub"] = None, (net, ((px, py), (ex, ey)), SMALL_STUB_W)
+                stubs.append(job["stub"])
+                return True
         # standard 0.6/0.3 via first; 0.45/0.2 via with a 0.2 stub as fallback for fine-pitch pins
         for vd, sw in ((VIA_D, STUB_W), (SMALL_VIA_D, SMALL_STUB_W)):
             for (vx_, vy_) in job["dirs"]:
@@ -145,7 +153,9 @@ def main():
         return False
 
     def unplace(job):
-        vias.remove(job.pop("via"))
+        v = job.pop("via")
+        if v:
+            vias.remove(v)
         stubs.remove(job.pop("stub"))
 
     for job in jobs:
@@ -164,19 +174,23 @@ def main():
                 unplace(k)
         for k, v, st in saved:
             k["via"], k["stub"] = v, st
-            vias.append(v)
+            if v:
+                vias.append(v)
             stubs.append(st)
 
     for job in jobs:
         if "via" not in job:
             continue
-        (net, x, y, vd), (_, ((px, py), _), sw) = job["via"], job["stub"]
-        v = pcbnew.PCB_VIA(board)
-        v.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
-        v.SetWidth(MM(vd))
-        v.SetDrill(MM(VIA_DRILL if vd == VIA_D else SMALL_VIA_DRILL))
-        v.SetNet(netinfo[net])
-        board.Add(v)
+        (_, ((px, py), (x, y)), sw) = job["stub"]
+        net = job["net"]
+        if job["via"]:
+            vd = job["via"][3]
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+            v.SetWidth(MM(vd))
+            v.SetDrill(MM(VIA_DRILL if vd == VIA_D else SMALL_VIA_DRILL))
+            v.SetNet(netinfo[net])
+            board.Add(v)
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pcbnew.VECTOR2I(MM(px), MM(py)))
         t.SetEnd(pcbnew.VECTOR2I(MM(x), MM(y)))

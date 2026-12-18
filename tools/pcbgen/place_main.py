@@ -211,10 +211,10 @@ REGIONS = {
     "/Comms/": (36, 56, 58, 76.5),
     "/Digital Outputs/": (54, 54, 170, 76.5),
     "/Digital Inputs/": (0.5, 8, 207.5, 37),
-    "/MCU/": (100, 36.5, 160, 62),
-    "/Data Flash/": (56, 36.5, 125, 62),
-    "/Front Link & Debug/": (56, 36.5, 122, 62),
-    "/Ethernet/": (150, 36.5, 207.5, 76.5),
+    "/MCU/": (120, 36.5, 175, 62),
+    "/Data Flash/": (56, 36.5, 150, 62),
+    "/Front Link & Debug/": (56, 36.5, 148, 62),
+    "/Ethernet/": (166, 36.5, 207.5, 76.5),
 }
 
 
@@ -279,12 +279,13 @@ def place_all(board, comps, pins, pl):
 
     # --- anchor ICs
     # MCU next to the PHY, rotated so its RMII pins (left side PC1/PA1/PA2 -> bottom-right corner, bottom side
-    # PA5/PA7/PC4/PC5 -> right side, right side PB12/PB15 -> top-right corner) face the LAN8742A: RMII ~40 mm
-    pl.place("U201", 132, 48, 90)
+    # PA5/PA7/PC4/PC5 -> right side, right side PB12/PB15 -> top-right corner) face the LAN8742A. At x=158 it
+    # sits right of the output drivers U603/U604 (x=132 left their DO lines unroutable underneath it).
+    ucx, ucy = 158, 47
+    pl.place("U201", ucx, ucy, 90)
     # crystals right at their oscillator pins, before the decouplers claim the space (HSE: PH0/PH1 = 12/13,
     # LSE: PC14/PC15 = 8/9), 3.5 mm outside the pad row
     u = pl.pads("U201")
-    ucx, ucy = 132, 48
     for xtal, pa, pb in (("Y201", "12", "13"), ("Y202", "8", "9")):
         (xa, ya), (xb, yb) = [(x, y) for (n, _, x, y) in u if n == pa][0], [(x, y) for (n, _, x, y) in u if n == pb][0]
         mx, my = (xa + xb) / 2, (ya + yb) / 2

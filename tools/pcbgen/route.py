@@ -94,10 +94,15 @@ def main():
                     if z.GetNetname() == a.trace_net:
                         tmp.Remove(z)
             assert pcbnew.ExportSpecctraDSN(tmp, dsn)
-            # everything already on the board (fanout stubs/vias, pre-routed critical nets) is fixed:
-            # Freerouting routes around it and never rips it up
+            # pre-routed critical nets are fixed (Freerouting routes around them, never rips them up);
+            # the plane fanout stays movable - freezing it as well left 16 connections unroutable
+            import preroute
+            fixed = set(preroute.NETS)
             txt = open(dsn).read()
-            open(dsn, "w").write(txt.replace("(type route)", "(type fix)"))
+            for n in fixed:
+                q = re.escape(n if re.fullmatch(r"[^\s()\"]+", n) else f'"{n}"')
+                txt = re.sub(r"(\(net " + q + r"\)\s*)\(type route\)", r"\1(type fix)", txt)
+            open(dsn, "w").write(txt)
             with open(os.path.join(td, "freerouting.log"), "w") as log:
                 subprocess.run(["java", "-jar", JAR, "--gui.enabled=false", "-de", dsn, "-do", ses,
                                 "--router.autorouter.max_passes=" + str(a.passes),
