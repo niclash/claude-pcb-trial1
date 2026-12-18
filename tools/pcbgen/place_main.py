@@ -142,6 +142,10 @@ def build():
         lib, name = c["footprint"].split(":", 1)
         loaded[ref] = pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
     board = pcbnew.LoadBoard(PCB)
+    if len([f for f in board.GetFootprints() if f.GetReference() not in ("H1", "H2")]) and "--force" not in sys.argv:
+        # one-shot: never overwrite a placed (possibly hand-edited) board. With --force it re-places, but
+        # KiCad 10's bindings can crash removing many footprints: restore the scaffold from git instead.
+        raise SystemExit(f"{PCB} already has footprints - refusing to re-place (see --force)")
     # removing footprints breaks later FootprintLoad calls in KiCad 10's SWIG layer, hence the order
     for fp in list(board.GetFootprints()):
         if fp.GetReference() not in ("H1", "H2"):
