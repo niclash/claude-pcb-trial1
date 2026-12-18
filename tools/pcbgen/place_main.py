@@ -307,10 +307,11 @@ def place_all(board, comps, pins, pl):
         assert pl.near(ref, x, 55.6, REGIONS["/Ethernet/"], rots=(90,)), ref
     assert pl.near("R301", 188.0, 55.6, REGIONS["/Ethernet/"], rots=(270,))   # RBIAS: pad 1 up, under pin 24
     pl.place("U101", 24, 50, 0)           # buck: pins 1-4 left (BOOT VIN EN RT), 5-8 right (FB COMP GND SW)
-    # hot loop per TI SLVSAD9 layout example: Cin at VIN/GND, catch diode at SW, L right of the IC
+    # hot loop per TI SLVSAD9 layout example: Cin at VIN/GND, catch diode at SW, L right of the IC with
+    # pad 1 (SW) up next to the IC (270 deg), Vout pad down toward the output caps
     R = REGIONS["/Power/"]
     for ref, tx, ty, rots in (("C108", 18.0, 49.4, (180,)), ("C106", 17.0, 45.8, (180,)), ("C107", 17.0, 53.0, (180,)),
-                              ("C109", 24.0, 45.4, (0,)), ("D103", 30.6, 44.6, (0,)), ("L101", 35.5, 50.0, (90,)),
+                              ("C109", 24.0, 45.4, (0,)), ("D103", 30.6, 44.6, (0,)), ("L101", 35.5, 50.0, (270,)),
                               ("C112", 41.5, 47.0, (90,)), ("C113", 44.5, 47.0, (90,)), ("C114", 41.5, 52.5, (90,))):
         assert pl.near(ref, tx, ty, R, rots=rots), ref
     pl.place("U701", 47, 66, 90)          # RS-485 next to its terminal
