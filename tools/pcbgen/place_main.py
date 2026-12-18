@@ -300,7 +300,12 @@ def place_all(board, comps, pins, pl):
                     and net in signets[r]]
             for c in caps:
                 assert pl.near(c, px + 2.0 * dx / m, py + 2.0 * dy / m, REGIONS["/MCU/"]), c
-    pl.place("U301", 184, 50, 0)          # PHY above the RJ45
+    pl.place("U301", 184, 50, 180)        # PHY above the RJ45; 180 deg: MDI (19-24) faces the jack, RMII (13-18) the MCU
+    # MDI 49.9R terminations in a row under the MDI pins, PHY pin order (TXN TXP RXN RXP): at 90 deg pad 2
+    # (MDI) faces the PHY, pad 1 (3V3_PHY centre-tap bias) points down, so all four pad-1s share one straight track
+    for ref, x in (("R303", 181.6), ("R302", 183.2), ("R305", 184.8), ("R304", 186.4)):
+        assert pl.near(ref, x, 55.6, REGIONS["/Ethernet/"], rots=(90,)), ref
+    assert pl.near("R301", 188.0, 55.6, REGIONS["/Ethernet/"], rots=(270,))   # RBIAS: pad 1 up, under pin 24
     pl.place("U101", 24, 50, 0)           # buck: pins 1-4 left (BOOT VIN EN RT), 5-8 right (FB COMP GND SW)
     # hot loop per TI SLVSAD9 layout example: Cin at VIN/GND, catch diode at SW, L right of the IC
     R = REGIONS["/Power/"]

@@ -20,15 +20,15 @@ NETS = [
     "/Power/BUCK_SW", "/Power/BUCK_BOOT",                                # buck switch node and boot cap
     "/MCU/HSE_IN", "/MCU/HSE_OUT", "/MCU/LSE_IN", "/MCU/LSE_OUT",        # crystals: short, no vias
     "/MCU/VCAP1", "/MCU/VCAP2",                                          # core regulator caps
-    "/Ethernet/PHY_REFCLKO", "/Ethernet/PHY_XI", "/Ethernet/PHY_XO", "/Ethernet/PHY_RBIAS",
     "/Ethernet/MDI_TXP", "/Ethernet/MDI_TXN", "/Ethernet/MDI_RXP", "/Ethernet/MDI_RXN",
-    "DO13", "DO14", "DO15", "DO16",                                      # U604 <-> MCU corner (congested),
-    "DO_FAULT1", "DO_FAULT2", "DO_FAULT3", "DO_FAULT4",                  # before ST1-4 wire-OR / fault line
+    "/Ethernet/PHY_REFCLKO", "/Ethernet/PHY_XI", "/Ethernet/PHY_XO", "/Ethernet/PHY_RBIAS",
+    "/Ethernet/3V3_PHY",                                 # after MDI: termination bias row + centre taps
+    "DO_FAULT1", "DO_FAULT2", "DO_FAULT3", "DO_FAULT4",                  # ST1-4 wire-OR: adjacent pins
     "/Power/BUCK_FB", "/Power/BUCK_COMP", "/Power/BUCK_COMP_RC", "/Power/BUCK_EN", "/Power/BUCK_RT",
 ]
 TO, MM = pcbnew.ToMM, pcbnew.FromMM
 MAX_LINK = 15.0          # mm: only short local links are pre-routed ...
-LONG_OK = {"DO13": 30.0, "DO14": 30.0, "DO15": 30.0, "DO16": 30.0, "DO_FAULT4": 30.0}   # ... except these
+LONG_OK = {}             # ... except nets listed here (pre-routing long DO lines boxed U604 in: avoid)
 
 
 def d_box(x, y, b):
@@ -103,7 +103,6 @@ def main():
     def astar(net, a, b, w, clr, step=0.1, margin=6.0):
         """Starts from every free grid cell inside pad a, ends on any free cell inside pad b (so fine-pitch
         pads are never missed by grid alignment); the end points are joined to the pad centres."""
-        """8-connected grid search on F.Cu in a window around a-b; returns a list of segments or None."""
         import heapq
         x0, y0 = min(a[0], b[0]) - margin, min(a[1], b[1]) - margin
         x1, y1 = max(a[0], b[0]) + margin, max(a[1], b[1]) + margin
@@ -127,6 +126,8 @@ def main():
             return ok[(i, j)]
         dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
         h = lambda i, j: math.hypot(i - gi, j - gj)
+        starts = [c for c in starts if free(*c)]          # pad cells too close to a neighbour pad are no exits
+        goals = {c for c in goals if free(*c)}
         openq = [(h(i, j), 0.0, i, j, -1) for (i, j) in starts]
         heapq.heapify(openq)
         came, cost = {}, {(i, j, -1): 0.0 for (i, j) in starts}
@@ -182,6 +183,7 @@ def main():
             edges.append((a, b))
             tree.append(b)
             rest.remove(b)
+        edges.sort(key=lambda e: math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]))   # short links first
         for a, b in edges:
             dx, dy = b[0] - a[0], b[1] - a[1]
             if math.hypot(dx, dy) > LONG_OK.get(net, MAX_LINK):   # long links belong to the autorouter
