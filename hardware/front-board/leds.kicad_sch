@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9e1a7925-1f2b-41ed-ac9f-f5fe06c1e5f9")
+	(paper "A3")
+	(title_block
+		(title "office-io-front - LEDs")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "STATUS LEDS\n- 5x 74HC595D (C5947, JLC basic) daisy-chained on SPI3 -> 40 outputs\n- 16 DI green + 16 DO yellow, ordered like the terminals; RUN, ERR, COMM, LINK; PWR hard-wired\n- Keep 2.5 mm component-free along both long edges (board slides in 1.9 mm slots)"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "808100e8-37b7-47c4-9cd3-308f112036b2")
+	)
+	(embedded_fonts no)
+)

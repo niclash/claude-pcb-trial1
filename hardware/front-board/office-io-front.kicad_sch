@@ -1,0 +1,114 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f0f76a40-ac7f-4cdc-b994-7cdb15356bea")
+	(paper "A3")
+	(title_block
+		(title "office-io-front - Top level")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "Front board - CNMB/12 position C (42 x 207 mm) - 2 layer, under clear cover")
+	)
+	(lib_symbols)
+	(text "OFFICE IO CONTROLLER - FRONT BOARD\nStatus LEDs: 16x DI, 16x DO, PWR, RUN, ERR, COMM | USB-C service port | RESET / BOOT buttons\nConnected to main board via 2x8 IDC ribbon cable. Visible through CNMB/12/PC clear cover.\nSee ../../docs/PLAN.md"
+		(exclude_from_sim no)
+		(at 25.4 20.32 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "4daee841-c983-4245-ac23-4ff7545965ef")
+	)
+	(sheet
+		(at 30.48 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9987de57-2ffe-4992-b966-fc140f95a34c")
+		(property "Sheetname" "LEDs"
+			(at 30.48 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "leds.kicad_sch"
+			(at 30.48 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-front"
+				(path "/f0f76a40-ac7f-4cdc-b994-7cdb15356bea"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "81c57940-1e79-4331-ab8a-08e6a6ebef9a")
+		(property "Sheetname" "USB & Buttons"
+			(at 111.76 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_ui.kicad_sch"
+			(at 111.76 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-front"
+				(path "/f0f76a40-ac7f-4cdc-b994-7cdb15356bea"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

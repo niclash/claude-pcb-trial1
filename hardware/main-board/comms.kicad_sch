@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3758c812-9b4f-4f6c-9784-4b0c0594aada")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Comms")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "RS-485 MODBUS RTU SLAVE + USB\n- SP3485EN (C8963) on USART3: PD8 TX, PD9 RX, PB14 DE (tied to /RE)\n- Failsafe bias on board, NO 120 R termination (terminated externally); SM712-type TVS (TBD)\n- Terminals A, B, 0V, SHLD(FE) on bottom edge\n- USB FS PA11/PA12 + VBUS sense PA0 routed to front-board connector (data only)"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "169c9412-83c7-4652-98a6-1de5359038a9")
+	)
+	(embedded_fonts no)
+)

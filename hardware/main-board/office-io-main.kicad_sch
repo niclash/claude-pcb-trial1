@@ -1,0 +1,360 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "359bccfb-9836-412a-8e38-711177852b71")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Top level")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "Main board - CNMB/12 position A (86.5 x 208 mm) - 4 layer")
+	)
+	(lib_symbols)
+	(text "OFFICE IO CONTROLLER - MAIN BOARD\n24 VDC in | STM32H563VIT6 | LAN8742A 10/100 Ethernet | W25Q128 16 MB log flash | RS-485 Modbus | USB FS\n16x DI (micro-switches, 5-10 m cables) | 16x DO 24 VDC to external coupling relays (<50 mA)\nEnclosure Camdenboss CNMB/12/2, PCB position A 86.5 x 208 mm. Front board (LEDs, USB-C) via ribbon cable.\nSee ../../docs/PLAN.md"
+		(exclude_from_sim no)
+		(at 25.4 20.32 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "d1e45d24-0813-458a-adc0-a2d3e99aa256")
+	)
+	(sheet
+		(at 30.48 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d67b14cf-15ca-42c4-a802-0d8ad8c71828")
+		(property "Sheetname" "Power"
+			(at 30.48 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e0c8c05d-9f31-4864-872d-ddf08be68f43")
+		(property "Sheetname" "MCU"
+			(at 111.76 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 111.76 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 193.04 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3ba8bc9c-cad7-4bff-b4d6-6f0813d6536d")
+		(property "Sheetname" "Ethernet"
+			(at 193.04 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ethernet.kicad_sch"
+			(at 193.04 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 274.32 40.64)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "30507fbc-3a0f-48df-862d-03cb0cd497ff")
+		(property "Sheetname" "Data Flash"
+			(at 274.32 39.94 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "flash.kicad_sch"
+			(at 274.32 66.63999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 86.36)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3f22ec1a-d482-4272-bf3d-fde3d4cb3f28")
+		(property "Sheetname" "Digital Inputs"
+			(at 30.48 85.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "inputs.kicad_sch"
+			(at 30.48 112.35999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 86.36)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ebb56d11-4d92-4cd9-9f4e-ee0be1e64592")
+		(property "Sheetname" "Digital Outputs"
+			(at 111.76 85.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs.kicad_sch"
+			(at 111.76 112.35999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 193.04 86.36)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "43ff18bd-746a-43f8-a0d2-42cfec709e38")
+		(property "Sheetname" "Comms"
+			(at 193.04 85.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "comms.kicad_sch"
+			(at 193.04 112.35999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 274.32 86.36)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d2ea93ea-717d-4be3-a790-d813ab858164")
+		(property "Sheetname" "Front Link & Debug"
+			(at 274.32 85.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "debug_ui.kicad_sch"
+			(at 274.32 112.35999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "office-io-main"
+				(path "/359bccfb-9836-412a-8e38-711177852b71"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

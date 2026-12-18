@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ff82b8d8-276e-4d71-9e90-a367a143ff22")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Data Flash")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "DATA LOGGING STORAGE\n- W25Q128JVSIQ (16 MB, SOIC-8 208 mil) on OCTOSPI1, quad mode\n- 100 nF + 1 uF, 10 k pull-up on /CS, 22-33 R series on CLK\n- Footprint fits W25Q256JV / W25Q512JV for later upgrade"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "a5828573-296a-43ce-a269-c6e848ba2241")
+	)
+	(embedded_fonts no)
+)

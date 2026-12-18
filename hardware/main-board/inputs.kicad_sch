@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d0cdbf21-e05f-411d-94cc-e22fabbd8002")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Digital Inputs")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "16x DIGITAL INPUTS - micro-switches on 5-10 m cables, 24 V sourcing\n- Per channel: IN_n -> TVS -> 4k7 + BZT52C10 (threshold ~11 V, ~2.7 mA) -> TLP291-4 LED (+ antiparallel diode)\n- Opto output: 10k pull-up to 3V3, RC filter -> GPIO DI1..16 = PD0-PD7, PE8-PE10, PC11, PE12-PE15 (EXTI0..15)\n- 4x TLP291-4 (C60900)\n- Terminal pairs IN_n + 24V_SW; 24V_SW in 4 groups via 50 mA PTC, group sense -> PB0, PB1, PA6, PC0 (ADC)"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "d7ee2e17-d548-4bae-93ca-f8f9a550bee8")
+	)
+	(embedded_fonts no)
+)

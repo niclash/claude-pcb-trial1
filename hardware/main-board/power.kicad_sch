@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "33f95f18-d074-4629-b10d-8e201668488a")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Power")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "24 VDC INPUT & POWER TREE\n- Terminals: +24V x2, 0V x2, FE (bottom edge)\n- 2 A PTC SMD1210P200TF (or 5x20 fuse), reverse-polarity P-FET (TBD), SMBJ33CA TVS, CM choke, bulk cap\n- 24V_IO -> 4x TPS274160A; 24V_SW -> 4x PTC 50 mA (SMD1206P005TF) -> input switch supply\n- TPS54360BDDAR buck 24V -> 3V3; ferrite-filtered 3V3A for VDDA / PHY\n- V24_SENSE divider -> PA4 (ADC1_INP18)\n- Budget @24V ~1.0 A -> PSU >= 1.5 A"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "200dfaad-5faa-4c34-b8ee-624a6ea45e3e")
+	)
+	(embedded_fonts no)
+)

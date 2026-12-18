@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "42d54ac6-c58d-4c55-883d-9b7a62624ae1")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Front Link & Debug")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "FRONT BOARD LINK / DEBUG\n- 2x8 IDC: 3V3, GND, LED_SCK PC10, LED_MOSI PC12, LED_LATCH PD15, LED_OE PB10, USB D+/D-/VBUS, NRST, BOOT0\n- SWD 10-pin 1.27 mm: PA13, PA14, PB3 SWO, NRST\n- Debug UART test points: PA9 TX, PA10 RX; heartbeat LED PB13"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "84aab066-3ebe-4250-a5ae-579b77668026")
+	)
+	(embedded_fonts no)
+)

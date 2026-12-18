@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "office-io") (type "KiCad") (uri "${KIPRJMOD}/../lib/office-io.kicad_sym") (options "") (descr "Shared project symbols"))
+)

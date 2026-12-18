@@ -1,0 +1,16 @@
+# KiCad
+*-backups/
+*.kicad_prl
+*.lck
+\#auto_saved_files#
+_autosave-*
+fp-info-cache
+*.bak
+*-bak
+*.kicad_sch-bak
+# generated outputs
+production/out/
+*.rpt
+# firmware
+firmware/**/Debug/
+firmware/**/Release/

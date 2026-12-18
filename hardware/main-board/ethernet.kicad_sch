@@ -1,0 +1,27 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "fec8a924-fc81-4988-baa1-f633b7c30a42")
+	(paper "A3")
+	(title_block
+		(title "office-io-main - Ethernet")
+		(date "2026-12-18")
+		(rev "0.1")
+		(company "Office IO Controller")
+		(comment 1 "DRAFT - scaffold, no circuitry yet")
+	)
+	(lib_symbols)
+	(text "10/100 ETHERNET (RMII)\n- LAN8742A-CZ-TR (C621424), 25 MHz crystal, REF_CLK out -> PA1\n- RMII: MDIO PA2, MDC PC1, CRS_DV PA7, RXD0 PC4, RXD1 PC5, TX_EN PA5 (PB11 not bonded), TXD0 PB12, TXD1 PB15\n- PHY_NRST PD10, PHY_NINT PD14 (polled)\n- RJ45 + magnetics + LEDs (TBD), bottom edge in CNMB/3/TGRJ45 (17.5 mm opening)\n- Bob Smith termination, 1 nF/2 kV to FE, ESD on MDI, 100 R diff pairs"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "535af44a-3f21-4647-a323-0122d677a955")
+	)
+	(embedded_fonts no)
+)
