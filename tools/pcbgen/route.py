@@ -67,6 +67,57 @@ def split_net(board, name):
             board.Remove(z)
 
 
+def fixed_items(board):
+    """Geometry of the pre-routed (fixed) nets: the SES import drops wiring that was (type fix) in the DSN."""
+    import preroute
+    out = []
+    for t in board.GetTracks():
+        if t.GetNetname() not in preroute.NETS:
+            continue
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()              # plain ints: the wrappers point into items the import frees
+            out.append(("via", t.GetNetname(), (p.x, p.y), t.GetWidth(pcbnew.F_Cu), t.GetDrill()))
+        else:
+            s_, e_ = t.GetStart(), t.GetEnd()
+            out.append(("seg", t.GetNetname(), (s_.x, s_.y), (e_.x, e_.y), t.GetWidth(), t.GetLayer()))
+    return out
+
+
+def restore(board, items):
+    """Adds back the fixed items the import left out (anything already present is kept as is)."""
+    have = set()
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            have.add(("via", t.GetNetname(), t.GetPosition().x, t.GetPosition().y))
+        else:
+            have.add(("seg", t.GetNetname(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y, t.GetLayer()))
+    n = 0
+    for it in items:
+        if it[0] == "via":
+            _, net, pos, w, drill = it
+            if ("via", net, *pos) in have:
+                continue
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(*pos))
+            v.SetWidth(w)
+            v.SetDrill(drill)
+            v.SetNet(board.FindNet(net))
+            board.Add(v)
+        else:
+            _, net, s_, e_, w, layer = it
+            if ("seg", net, *s_, *e_, layer) in have or ("seg", net, *e_, *s_, layer) in have:
+                continue
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pcbnew.VECTOR2I(*s_))
+            t.SetEnd(pcbnew.VECTOR2I(*e_))
+            t.SetWidth(w)
+            t.SetLayer(layer)
+            t.SetNet(board.FindNet(net))
+            board.Add(t)
+        n += 1
+    print(f"restored {n} of {len(items)} pre-routed items the SES left out")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("board", choices=BOARDS)
@@ -113,7 +164,9 @@ def main():
             ses2 = os.path.join(td, "b-merged.ses")
             open(ses2, "w").write(re.sub(re.escape(split) + r"__\d+", lambda m: split, txt))
             ses = ses2
+        keep = fixed_items(board) if a.board == "main" else []
         assert pcbnew.ImportSpecctraSES(board, ses), "SES import failed"
+        restore(board, keep)
     if a.board == "front":
         gnd_pours(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
