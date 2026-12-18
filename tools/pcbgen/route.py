@@ -8,9 +8,12 @@ Usage: /usr/bin/python3 tools/pcbgen/route.py main|front [--passes N] [--import-
 Freerouting: https://github.com/freerouting/freerouting (v2.6.0 jar, sha256 a2929fe3...785729),
 expected at ~/.local/share/freerouting-2.6.0/freerouting-2.6.0.jar or $FREEROUTING_JAR.
 """
-import argparse, os, subprocess, sys, tempfile
+import argparse, os, re, subprocess, sys, tempfile
 
 import pcbnew
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BOARDS = {"main": "hardware/main-board/office-io-main.kicad_pcb",
@@ -40,26 +43,76 @@ def gnd_pours(board):
         board.Add(z)
 
 
+def split_net(board, name):
+    """Give every pad of a plane net its own private net, together with the fanout stub and via that start
+    at it, and drop the net's zones. Each private net is complete, so Freerouting leaves it alone but still
+    keeps clear of it. Needed for a plane on a *signal* layer (In2), which Freerouting does not treat as
+    connecting anything. Applied to a throw-away copy of the board only."""
+    tol = pcbnew.FromMM(0.05)
+    tracks = [t for t in board.GetTracks() if t.GetNetname() == name]
+    for k, pad in enumerate([p for p in board.GetPads() if p.GetNetname() == name], 1):
+        ni = pcbnew.NETINFO_ITEM(board, f"{name}__{k}")
+        board.Add(ni)
+        pad.SetNet(ni)
+        for t in tracks:
+            if t.GetClass() == "PCB_TRACK" and (t.GetStart() - pad.GetPosition()).EuclideanNorm() < tol:
+                t.SetNet(ni)
+                for v in tracks:
+                    if v.GetClass() == "PCB_VIA" and (v.GetPosition() - t.GetEnd()).EuclideanNorm() < tol:
+                        v.SetNet(ni)
+    left = [t for t in tracks if t.GetNetname() == name]
+    assert not left, f"{len(left)} {name} items not attached to a pad"
+    for z in list(board.Zones()):
+        if z.GetNetname() == name:
+            board.Remove(z)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("board", choices=BOARDS)
     ap.add_argument("--passes", type=int, default=40)
     ap.add_argument("--import-only", metavar="SES")
+    ap.add_argument("--split-net", default="", help="plane net to hide from the router as private nets")
+    ap.add_argument("--trace-net", default="+3V3", help="plane net on a mixed layer that the router connects with "
+                    "tracks (main board); its zones are left out of the DSN and poured again afterwards")
+    ap.add_argument("--keep", metavar="DIR", help="keep the DSN/SES/log in DIR")
     a = ap.parse_args()
     path = os.path.join(REPO, BOARDS[a.board])
     board = pcbnew.LoadBoard(path)
+    split = a.split_net if a.board == "main" else ""
     with tempfile.TemporaryDirectory() as td:
+        td = a.keep or td
+        os.makedirs(td, exist_ok=True)
         ses = a.import_only
         if not ses:
             dsn, ses = os.path.join(td, "b.dsn"), os.path.join(td, "b.ses")
-            assert pcbnew.ExportSpecctraDSN(board, dsn)
-            subprocess.run(["java", "-jar", JAR, "--gui.enabled=false", "-de", dsn, "-do", ses,
-                            "-mp", str(a.passes), "-mt", str(max(1, os.cpu_count() // 2))], check=True)
+            tmp = pcbnew.LoadBoard(path)                         # throw-away copy for the export
+            if split:
+                split_net(tmp, split)
+            if a.board == "main" and a.trace_net:
+                for z in list(tmp.Zones()):
+                    if z.GetNetname() == a.trace_net:
+                        tmp.Remove(z)
+            assert pcbnew.ExportSpecctraDSN(tmp, dsn)
+            if split:                                            # private-net stubs/vias: fixed, never moved
+                txt = open(dsn).read()
+                txt = re.sub(r"(\(net " + re.escape(split) + r"__\d+\)\s*)\(type route\)", r"\1(type fix)", txt)
+                open(dsn, "w").write(txt)
+            with open(os.path.join(td, "freerouting.log"), "w") as log:
+                subprocess.run(["java", "-jar", JAR, "--gui.enabled=false", "-de", dsn, "-do", ses,
+                                "--router.autorouter.max_passes=" + str(a.passes),
+                                "--router.max_threads=" + str(max(1, os.cpu_count() // 2))],
+                               check=True, stdout=log, stderr=subprocess.STDOUT)
+        if split:                                                # private nets back to the real one
+            txt = open(ses).read()
+            ses2 = os.path.join(td, "b-merged.ses")
+            open(ses2, "w").write(re.sub(re.escape(split) + r"__\d+", lambda m: split, txt))
+            ses = ses2
         assert pcbnew.ImportSpecctraSES(board, ses), "SES import failed"
     if a.board == "front":
         gnd_pours(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
-    board.Save(path)
+    kiproj.save(board, path)
     print(f"routed {path}: {len(board.GetTracks())} track/via items")
 
 

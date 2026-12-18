@@ -13,6 +13,9 @@ import os, subprocess, sys, tempfile
 
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "tools", "schgen"))
@@ -404,7 +407,7 @@ def main():
     board, comps, pins, pl = build()
     place_all(board, comps, pins, pl)
     zones(board)
-    board.Save(PCB)
+    kiproj.save(board, PCB)
     print(f"placed {len(pl.placed)} footprints, {board.GetNetCount()} nets")
 
 

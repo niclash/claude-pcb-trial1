@@ -11,6 +11,9 @@ import os, sys
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import place_main as pm  # noqa: E402
 
 HW = os.path.join(pm.REPO, "hardware", "front-board")
@@ -83,7 +86,7 @@ def main():
         tx, ty = min(max(tx, 3), pm.W - 3), min(max(ty, 9), pm.H - 9)    # keep the LED rows clear
         if not pl.near(r, tx, ty, (0.5, 7.5, pm.W - 0.5, pm.H - 7.5)):
             raise SystemExit(f"no room for {r}")
-    board.Save(pm.PCB)
+    kiproj.save(board, pm.PCB)
     print(f"placed {len(pl.placed)} footprints, {board.GetNetCount()} nets")
 
 

@@ -8,6 +8,9 @@ import os, sys
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import place_main as pm  # noqa: E402
 
 B = {"main": "hardware/main-board/office-io-main", "front": "hardware/front-board/office-io-front"}[sys.argv[1]]
@@ -32,5 +35,5 @@ for fp in board.GetFootprints():
         if f.GetText() != v:
             f.SetText(v)
             n += 1
-board.Save(pm.PCB)
+kiproj.save(board, pm.PCB)
 print(f"{n} fields updated")

@@ -6,7 +6,11 @@ Run on an unrouted board. Usage: /usr/bin/python3 tools/pcbgen/fanout.py
 """
 import math, os
 
+import sys
 import pcbnew
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PCB = os.path.join(REPO, "hardware/main-board/office-io-main.kicad_pcb")
@@ -176,7 +180,7 @@ def main():
         board.Add(t)
     fails = [j["name"] for j in jobs if "via" not in j]
     done, failed = len(jobs) - len(fails), len(fails)
-    board.Save(PCB)
+    kiproj.save(board, PCB)
     print(f"fanout: {done} pads given vias, {failed} without room: {' '.join(fails)}")
 
 

@@ -8,6 +8,9 @@ import os, sys
 
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kiproj  # noqa: E402
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PCB = os.path.join(REPO, {"main": "hardware/main-board/office-io-main.kicad_pcb",
                           "front": "hardware/front-board/office-io-front.kicad_pcb"}[sys.argv[1]])
@@ -73,5 +76,5 @@ for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
     else:
         ref.SetVisible(False)
         hidden += 1
-board.Save(PCB)
+kiproj.save(board, PCB)
 print(f"designators placed: {moved}, hidden (no room): {hidden}")
