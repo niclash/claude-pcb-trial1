@@ -56,3 +56,35 @@ def erc(root_sch):
         out = os.path.join(td, "erc.rpt")
         subprocess.run(["kicad-cli", "sch", "erc", "--severity-all", "-o", out, root_sch], capture_output=True)
         return open(out).read()
+
+
+def single_pin_nets(root_sch):
+    """Nets with exactly one pin (a dangling/misspelled label). NC pins are excluded."""
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, "net")
+        subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadsexpr", "-o", out, root_sch],
+                       check=True, capture_output=True)
+        tree = kisch.parse(open(out).read())
+    bad = []
+    for net in kisch.find(kisch.find1(tree, "nets"), "net"):
+        name = kisch.find1(net, "name")[1]
+        nodes = kisch.find(net, "node")
+        if len(nodes) == 1 and not name.startswith("unconnected-"):
+            n = nodes[0]
+            bad.append(f"{name} ({kisch.find1(n, 'ref')[1]}:{kisch.find1(n, 'pin')[1]})")
+    return bad
+
+
+def missing_footprints(board, fp_dir="/usr/share/kicad/footprints"):
+    bad = set()
+    for sh in board.sheets:
+        for inst in sh.instances:
+            fp = inst.footprint
+            if not fp or inst.ref.startswith("#"):
+                if not inst.ref.startswith("#"):
+                    bad.add(f"{inst.ref}: no footprint")
+                continue
+            lib, name = fp.split(":", 1)
+            if not os.path.exists(os.path.join(fp_dir, lib + ".pretty", name + ".kicad_mod")):
+                bad.add(f"{inst.ref}: {fp}")
+    return sorted(bad)

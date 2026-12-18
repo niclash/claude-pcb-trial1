@@ -181,6 +181,8 @@ class Instance:
         if not cands:
             cands = [p for p in self.sdef.pins_for_unit(self.unit) if p.name == key]
         if not cands:
+            cands = [p for p in self.sdef.pins_for_unit(self.unit) if p.name.split("(")[0] == key]
+        if not cands:
             raise KeyError(f"{self.ref}: no pin {key!r} in {self.sdef.lib_id} unit {self.unit}")
         return cands
 
@@ -403,7 +405,9 @@ def make_symbol(name, left, right, top=(), bottom=(), footprint="", datasheet=""
                 x, y, a = (i - (len(items) - 1) / 2) * P, -y0 - 2 * P, 90
             x, y = round(x / 1.27) * 1.27, round(y / 1.27) * 1.27
             for k, num in enumerate(nums):
-                pin = ["pin", etype, "line", ["at", round(x, 4), round(y, 4), a], ["length", 2 * P]]
+                # stacked duplicates are passive: hidden power_in pins would form implicit global nets
+                pin = ["pin", etype if k == 0 else "passive", "line", ["at", round(x, 4), round(y, 4), a],
+                       ["length", 2 * P]]
                 if k > 0:
                     pin.append(["hide", "yes"])
                 pin += [["name", Q(pname), ["effects", ["font", ["size", 1.27, 1.27]]]],

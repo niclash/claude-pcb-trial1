@@ -1,5 +1,5 @@
 pin_name,signal,function,group,notes
-PA1,ETH_REF_CLK,ETH_REF_CLK,Ethernet,50 MHz from LAN8742A REFCLKO
+PA1,ETH_REF_CLK,ETH_REF_CLK,Ethernet,50 MHz from LAN8742A nINT/REFCLKO (REF_CLK out mode; no PHY interrupt)
 PA2,ETH_MDIO,ETH_MDIO,Ethernet,1k5 pull-up
 PC1,ETH_MDC,ETH_MDC,Ethernet,
 PA7,ETH_CRS_DV,ETH_CRS_DV,Ethernet,
@@ -9,7 +9,6 @@ PA5,ETH_TX_EN,ETH_TX_EN,Ethernet,PB11 not bonded on LQFP-100
 PB12,ETH_TXD0,ETH_TXD0,Ethernet,
 PB15,ETH_TXD1,ETH_TXD1,Ethernet,
 PD10,PHY_NRST,GPIO_Output,Ethernet,
-PD14,PHY_NINT,GPIO_Input,Ethernet,polled (all EXTI lines used by DI)
 PB2,QSPI_CLK,OCTOSPI1_CLK,Flash,
 PE11,QSPI_NCS,OCTOSPI1_NCS,Flash,10k pull-up
 PD11,QSPI_IO0,OCTOSPI1_IO0,Flash,
@@ -69,7 +68,10 @@ PE0,DO13,GPIO_Output,Outputs,TPS274160A #4
 PE3,DO14,GPIO_Output,Outputs,
 PE4,DO15,GPIO_Output,Outputs,
 PE5,DO16,GPIO_Output,Outputs,
-PC2,DO_FAULT,GPIO_Input,Outputs,wire-OR of the 4 drivers open-drain FLT; poll + read per-channel diag via DIAG_EN
+PC2,DO_FAULT1,GPIO_Input,Outputs,TPS274160A #1 ST1-4 wire-OR (open drain; low = fault)
+PC3,DO_FAULT2,GPIO_Input,Outputs,TPS274160A #2 ST1-4 wire-OR
+PA3,DO_FAULT3,GPIO_Input,Outputs,TPS274160A #3 ST1-4 wire-OR
+PE6,DO_FAULT4,GPIO_Input,Outputs,TPS274160A #4 ST1-4 wire-OR
 PE7,DO_DIAG_EN,GPIO_Output,Outputs,diagnostics enable (all drivers)
 PH0,HSE_IN,RCC_OSC_IN,Clock,25 MHz
 PH1,HSE_OUT,RCC_OSC_OUT,Clock,
