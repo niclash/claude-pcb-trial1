@@ -1,0 +1,11 @@
+(version 1)
+
+# J101 (power) and J701 (RS-485) share one terminal guard and butt together at 5.08 mm pitch by design.
+(rule "abutting terminal blocks"
+  (constraint courtyard_clearance (min -2mm))
+  (condition "(A.Reference == 'J101' && B.Reference == 'J701') || (A.Reference == 'J701' && B.Reference == 'J101')"))
+
+# JLCPCB 4-layer capability: 0.2 mm drills for the TPS274160 thermal vias.
+(rule "thermal vias"
+  (constraint hole_size (min 0.2mm))
+  (condition "A.Type == 'Pad' && A.Parent.Reference == 'U60*'"))
