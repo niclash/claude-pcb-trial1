@@ -66,8 +66,8 @@ def usb_ui(b):
     s = b.sheet("usb_ui.kicad_sch", 200)
     s.text("USB-C service port (data only), RESET / BOOT buttons, link to main board", (15, 12), 2.5)
     j = s.part("Connector:USB_C_Receptacle_USB2.0_16P", "J", "USB-C", (60, 80),
-               footprint="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-               lcsc="C5184243", mpn="USB4105-GF-A-120")
+               footprint="Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x",
+               lcsc="C2843970", mpn="GT-USB-7051A (vertical, 10.5 mm: reaches the front-cover cutout)")
     s.pins(j, {"VBUS": "USB_VBUS", "GND": "GND", "CC1": "USB_CC1", "CC2": "USB_CC2", "D+": "USB_DP",
                "D-": "USB_DM", "SBU1": None, "SBU2": None, "SHIELD": "GND"})
     e = s.part("Power_Protection:USBLC6-2SC6", "U", "USBLC6-2SC6", (150, 80), lcsc="C558442",

@@ -180,7 +180,8 @@ def build():
         pl.fps[ref] = fp
     for h in ("H1", "H2"):
         f = board.FindFootprintByReference(h)
-        pl.rects.append(pl.bbox(f))
+        if f:
+            pl.rects.append(pl.bbox(f))
     return board, comps, pins, pl
 
 

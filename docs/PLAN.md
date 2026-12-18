@@ -1,6 +1,6 @@
 # Office IO Controller – Development Plan
 
-Status: **Rev 0.5 – schematics complete (both boards), verified; next: PCB placement**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-18
+Status: **Rev 0.6 – both boards placed; next: routing**  ·  Tooling: KiCad 10.0  ·  Date: 2026-12-18
 Scope: in-house, one-off, internal network only. Not a CE-marked product.
 
 Companion files:
@@ -136,8 +136,8 @@ tools/                  check_pinout.py
 2. ~~Component selection~~ ✔ 2026-12-18. BOM v0 and the validated pinout are done. A few passive and connector part numbers are marked VERIFY.
    - Firmware can start now on a **NUCLEO-H563ZI** (same MCU family, same LAN8742A).
 3. ~~Schematics~~ ✔ 2026-12-18. See section 11.
-4. **Placement** ← next: terminals on the guard grid, then the RJ45, then the zones.
-5. **Routing**: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
+4. ~~Placement~~ ✔ 2026-12-18. See section 12.
+5. **Routing** ← next.: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
 6. **Order**: JLCPCB PCBA, with the THT parts hand-soldered.
 7. **Bring-up**: 24 V power → SWD → Ethernet ping → flash → DI/DO → RS-485 → USB. Then a soak test.
 
@@ -172,3 +172,25 @@ Also to check:
   - Buck: RT 240 k (404 kHz), FB 47 k / 15 k (3.307 V), UVLO 560 k / 43 k (16.2 V on, 14.3 V off), compensation 5.6 k + 22 n ∥ 150 p, L 22 µH.
   - Outputs: R_CL 3.9 k, about 510 mA limit per channel.
   - Inputs: switching threshold about 13 V at about 2.7 mA.
+
+## 12. Placement (2026-12-18)
+- `tools/pcbgen/place_main.py` and `place_front.py` use the pcbnew API:
+  - They import every footprint with its schematic link and pad nets, so KiCad's "Update PCB from Schematic" recognises them.
+  - Then they place the parts. Like the schematic generators, they are **one-shot**: re-running them discards manual placement.
+- **Main board:**
+  - Terminals sit on the CNMB guard grid and the RJ45 in the TGRJ45 segment.
+  - Each input channel is a column under its terminal pair. Group 4 is compressed to clear H2.
+  - Each output driver sits above its 4 terminals, with its freewheel diode and capacitor beside them.
+  - The buck hot loop is placed explicitly. Decoupling capacitors are 2.5–6 mm from their pins.
+  - In1 is the GND plane and In2 the +3V3 plane.
+- **Front board:**
+  - DI LEDs run along the top edge under their input terminal pairs, DO LEDs along the bottom edge under their output terminals.
+  - PWR/RUN/ERR/COMM/LINK sit under the power guard.
+  - Each 74HC595 sits next to its LED group.
+  - The 2×8 link header is on the bottom side, over J801. With keyed box headers and a 1:1 ribbon, only its rough position matters.
+- **USB-C:** a vertical GT-USB-7051A (C2843970) at the right end of the front board, 10.5 mm tall. It reaches into a cutout in the front cover.
+- DRC: both boards are clean apart from unrouted connections. The silkscreen will be tidied while routing.
+- New open items:
+  - Cut-outs in the front cover for the USB-C port, plus light windows or a clear cover for the LEDs.
+  - RESET and BOOT are only reachable with the cover off. That is acceptable, because SWD is the main programming path.
+  - Check the terminal pad-row position (5.7 mm from the edge) against the DWG before ordering.

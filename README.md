@@ -9,6 +9,6 @@ Enclosure: Camdenboss CNMB/12 (90 mm high).
 - `hardware/front-board/office-io-front.kicad_pro`: LED/USB front board, 41.8 × 207 mm, 2 layers
 - `docs/PLAN.md`: requirements, architecture, terminal allocation, phases
 - `docs/bom-main.csv`, `docs/bom-front.csv`: BOMs exported from the schematics (`tools/check_all.sh`)
-- `tools/schgen/`: one-shot schematic generator (do not rerun after hand edits)
+- `tools/schgen/`, `tools/pcbgen/`: one-shot schematic and placement generators (do not rerun after hand edits)
 - `firmware/pinout.csv` + `tools/check_pinout.py`: validated MCU pin assignment
 - `mechanical/README.md`: enclosure and terminal-guard dimensions

@@ -37,7 +37,7 @@
 "D135","COMM yellow","LED_SMD:LED_0603_1608Metric","C2287","KT-0603Y","1",""
 "D136","LINK green","LED_SMD:LED_0603_1608Metric","C12624","KT-0603G","1",""
 "D137","PWR green","LED_SMD:LED_0603_1608Metric","C12624","KT-0603G","1",""
-"J201","USB-C","Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal","C5184243","USB4105-GF-A-120","1",""
+"J201","USB-C","Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x","C2843970","GT-USB-7051A (vertical, 10.5 mm: reaches the front-cover cutout)","1",""
 "J202","MAIN LINK","Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical","","2x8 IDC box header 2.54 mm","1",""
 "R101,R102,R103,R104,R105,R106,R107,R108,R109,R110,R111,R112,R113,R114,R115,R116,R117,R118,R119,R120,R121,R122,R123,R124,R125,R126,R127,R128,R129,R130,R131,R132,R133,R134,R135,R136","470","Resistor_SMD:R_0603_1608Metric","C23179","","36",""
 "R137","1k","Resistor_SMD:R_0603_1608Metric","C21190","","1",""
