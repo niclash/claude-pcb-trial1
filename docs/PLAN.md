@@ -137,7 +137,7 @@ tools/                  check_pinout.py
    - Firmware can start now on a **NUCLEO-H563ZI** (same MCU family, same LAN8742A).
 3. ~~Schematics~~ ✔ 2026-12-18. See section 11.
 4. ~~Placement~~ ✔ 2026-12-18. See section 12.
-5. **Routing** ← next.: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
+5. **Routing** ← next: RMII and MDI, USB, power, IO. DRC against JLCPCB rules.
 6. **Order**: JLCPCB PCBA, with the THT parts hand-soldered.
 7. **Bring-up**: 24 V power → SWD → Ethernet ping → flash → DI/DO → RS-485 → USB. Then a soak test.
 
