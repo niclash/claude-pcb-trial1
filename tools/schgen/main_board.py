@@ -34,9 +34,10 @@ def power(b):
     j = s.part("Connector:Screw_Terminal_01x05", "J", "PWR 24V", (30, 60), mirror="y",
                footprint="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal",
                mpn="KF128-5.08-3P + KF128-5.08-2P (hand solder)")
-    s.pins(j, {"1": "24V_IN", "2": "24V_IN", "3": "GND", "4": "GND", "5": "FE"})
-    s.flag(j, "3")
-    s.flag(j, "5")
+    # bottom edge, footprint rotated 180 deg: pin 5 is leftmost -> reads +24V +24V 0V 0V FE from the front
+    s.pins(j, {"5": "24V_IN", "4": "24V_IN", "3": "GND", "2": "GND", "1": "FE"})
+    s.flag(j, "2")
+    s.flag(j, "1")
     s.text("Bottom edge, guard 1: +24V, +24V, 0V, 0V, FE", (20, 45))
 
     g = Grid(55, 50, dx=15.24, dy=25.4, cols=6)
@@ -322,9 +323,10 @@ def outputs(b):
                    mirror="y",
                    footprint="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal",
                    mpn="KF128-5.08 3P+3P+3P (hand solder)")
-        for p in range(8):
-            s.conn(j, str(p + 1), f"OUT{first + p}")
-        s.conn(j, "9", "GND")
+        # rotated 180 on the bottom edge: pin 9 is leftmost -> reads OUTn..OUTn+7, 0V from the front
+        for k in range(2, 10):
+            s.conn(j, str(k), f"OUT{first + 9 - k}")
+        s.conn(j, "1", "GND")
     s.text("Bottom edge: guard 2 = OUT1-8 + 0V, guard 3 = OUT9-16 + 0V (relay A2 commons)", (40, 205))
     return s
 
@@ -341,7 +343,7 @@ def comms(b):
     j = s.part("Connector:Screw_Terminal_01x04", "J", "RS-485", (260, 90), mirror="y",
                footprint="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
                mpn="KF128-5.08 2P+2P (hand solder)")
-    s.pins(j, {"1": "RS485_A", "2": "RS485_B", "3": "GND", "4": "FE"})
+    s.pins(j, {"4": "RS485_A", "3": "RS485_B", "2": "GND", "1": "FE"})   # rotated 180: reads A B 0V SHLD
     g = Grid(120, 130, dx=12.7, dy=25.4, cols=6)
     s.C("100n", g(), "+3V3", "GND", volt=16)
     s.R("10k", g(), "RS485_RX", "+3V3")

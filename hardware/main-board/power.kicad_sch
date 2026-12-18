@@ -2673,31 +2673,31 @@
 			)
 			(justify left top)
 		)
-		(uuid "c33b1551-57bd-4e37-bd0b-96eec1177d12")
+		(uuid "b1be7038-1c31-4a93-87da-0d804e3c08ab")
 	)
 	(label "24V_IN"
-		(at 35.56 54.61 0)
+		(at 35.56 64.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a0d92aea-cd95-494c-8eeb-3120473c3e48")
+		(uuid "db2e6806-67b7-4cd2-b3f9-ad45a596e9be")
 	)
 	(label "24V_IN"
-		(at 35.56 57.15 0)
+		(at 35.56 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a0f249e9-4a87-444f-8bfd-3e91f1eb8262")
+		(uuid "851dcf29-70e1-4980-bd48-5f5c45f7276e")
 	)
 	(global_label "FE"
 		(shape bidirectional)
-		(at 35.56 64.77 0)
+		(at 35.56 54.61 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2705,9 +2705,9 @@
 			)
 			(justify left)
 		)
-		(uuid "3d0294f2-7fac-463e-8345-f8170c1604ee")
+		(uuid "58e2dc2f-14df-449a-b2bc-b0cf1ee6628b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 64.77 0)
+			(at 35.56 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2725,7 +2725,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0aceef48-6f95-4835-8f8f-536d2b06c70d")
+		(uuid "8be905bc-15a1-4d84-b352-794a83d207f7")
 	)
 	(label "24V_IN"
 		(at 50.8 49.53 180)
@@ -2735,7 +2735,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "38f4f4ac-1b12-4bf8-a386-7c82876eb2f2")
+		(uuid "5eb1e956-a953-4131-915e-644284f6b112")
 	)
 	(label "24V_IN"
 		(at 69.85 45.72 90)
@@ -2745,7 +2745,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "24c668db-3e88-46bf-aee9-ea19332d07e4")
+		(uuid "312fbaf0-359e-4451-aa91-1bcc5eabd500")
 	)
 	(label "24V_F"
 		(at 69.85 53.34 270)
@@ -2755,7 +2755,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f92e04a8-a2f1-4839-96f5-cd1c8101e4e9")
+		(uuid "84016af0-c6ab-4cb5-a285-a72593f629df")
 	)
 	(label "24V_F"
 		(at 88.9 49.53 0)
@@ -2765,7 +2765,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f9f8237e-cece-409f-90f0-fe31df1e776f")
+		(uuid "948a137c-e2cb-4b11-aec4-dbcd2ac2b119")
 	)
 	(global_label "FE"
 		(shape bidirectional)
@@ -2777,7 +2777,7 @@
 			)
 			(justify left)
 		)
-		(uuid "18801f20-387a-4667-90d5-4d199b300ff3")
+		(uuid "7557f3c2-7d87-4545-9305-2767f59d3ba0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 54.61 71.12 0)
 			(effects
@@ -2798,7 +2798,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f88e33bd-0e80-43a4-b141-80d259ddde45")
+		(uuid "021171ec-553c-4711-8e73-0f6ec09b8122")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 69.85 71.12 0)
 			(effects
@@ -2819,7 +2819,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e7734ee9-4adf-433b-a677-c38b9fc366d9")
+		(uuid "f1e354e6-8b21-4f44-ab97-6f3be25b42cc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 85.09 78.74 0)
 			(effects
@@ -2840,7 +2840,7 @@
 			)
 			(justify left)
 		)
-		(uuid "18e208fe-fd49-4b66-84fa-d0fb2f4eb711")
+		(uuid "3d4805bb-dfa7-4765-b654-5f56a60b9e98")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 71.12 0)
 			(effects
@@ -2861,7 +2861,7 @@
 			)
 			(justify left)
 		)
-		(uuid "90086ef6-ef0b-42fd-9fe8-a1078a461145")
+		(uuid "63b1c87b-8dd3-49b1-a0d4-fb766b2a06e1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 115.57 71.12 0)
 			(effects
@@ -2881,7 +2881,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0245c986-5bf8-4736-9e1e-ff8f5f8622df")
+		(uuid "0a02a636-234a-472d-9eea-fdac21b784d5")
 	)
 	(text "TPS54360B 24V -> 3V3, ~400 kHz.  UVLO: start 16.2 V, stop 14.3 V (560k / 43k).  FB 47k/15k -> 3.307 V.  RT 240k -> 404 kHz\nDesign (TI eq. 44-51): RT=242k  fp=1206Hz  fco=15.5kHz  Rcomp=5.75k  Ccomp=23.0n  Cpole=138p"
 		(exclude_from_sim no)
@@ -2892,7 +2892,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1f345867-593d-45aa-b97b-ddae0b350070")
+		(uuid "d157b0dd-c200-4ab0-9f6d-2938401a5eca")
 	)
 	(label "BUCK_EN"
 		(at 189.23 77.47 180)
@@ -2902,7 +2902,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "537ca8f3-e20f-4df7-b60a-5fc23a833e4a")
+		(uuid "9fb67387-0095-497b-9f29-4d6ddfbca019")
 	)
 	(label "BUCK_RT"
 		(at 189.23 69.85 180)
@@ -2912,7 +2912,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9c2d30ca-8152-4a3b-b04e-beab4bb81819")
+		(uuid "3a81be35-3127-4d95-b599-70bc66e42abc")
 	)
 	(label "BUCK_BOOT"
 		(at 209.55 64.77 0)
@@ -2922,7 +2922,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "11794b37-21f3-441e-998e-ae974aedc131")
+		(uuid "7334c931-ccb5-4266-b2db-0f1060107e8e")
 	)
 	(label "BUCK_SW"
 		(at 209.55 69.85 0)
@@ -2932,7 +2932,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9fcf244-218b-4c7c-9b1a-8ebdedc6fbea")
+		(uuid "561c25d0-d00b-4610-9769-e90b9328a501")
 	)
 	(label "BUCK_COMP"
 		(at 209.55 72.39 0)
@@ -2942,7 +2942,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1c225c23-43a1-49fb-8cdc-8e0726a1633a")
+		(uuid "b961b471-3599-40ab-ba59-690d8560e313")
 	)
 	(label "BUCK_FB"
 		(at 209.55 77.47 0)
@@ -2952,7 +2952,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "753192bc-7940-4dfe-a795-9d95f037c58f")
+		(uuid "51f7138f-4b05-4779-a31d-24a4133a912a")
 	)
 	(label "BUCK_EN"
 		(at 195.58 114.3 270)
@@ -2962,7 +2962,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ece798e2-5b2f-4859-968d-a1176c1ce902")
+		(uuid "b11b4d11-0601-48ad-b12b-4aa2e726635d")
 	)
 	(label "BUCK_EN"
 		(at 210.82 106.68 90)
@@ -2972,7 +2972,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "58b784fe-196d-43df-a022-c0931841399c")
+		(uuid "42895a6c-09c2-4095-ba82-fab97d0fbffd")
 	)
 	(label "BUCK_RT"
 		(at 226.06 106.68 90)
@@ -2982,7 +2982,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8d137df9-88e5-4102-9219-333f2551b284")
+		(uuid "013c6ae0-f239-4e32-803f-20cb4c08c930")
 	)
 	(label "BUCK_BOOT"
 		(at 241.3 106.68 90)
@@ -2992,7 +2992,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd989eeb-4225-44ae-b185-8bb1d2a44146")
+		(uuid "54048441-af1c-4748-9608-78de20f2e629")
 	)
 	(label "BUCK_SW"
 		(at 241.3 114.3 270)
@@ -3002,7 +3002,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3824a68c-c6d6-4482-8389-731386e3e1a0")
+		(uuid "97725960-b2ca-4c67-bcf6-1c81582c94aa")
 	)
 	(label "BUCK_SW"
 		(at 252.73 110.49 180)
@@ -3012,7 +3012,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e72261f0-a12e-4f19-960b-e090f4fdcba6")
+		(uuid "bd966694-6da9-453d-a156-659b461cea60")
 	)
 	(label "BUCK_SW"
 		(at 149.86 132.08 90)
@@ -3022,7 +3022,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cc71794b-0d22-49f9-bf3f-4534a90cdb60")
+		(uuid "56ecaef3-32a7-46cb-9a4e-c20ff12f3625")
 	)
 	(label "BUCK_COMP"
 		(at 165.1 132.08 90)
@@ -3032,7 +3032,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "47fd0734-3d0d-4b7d-8209-acf8687fcf8c")
+		(uuid "50a54aea-5ce6-4921-9891-83de62466ed5")
 	)
 	(label "BUCK_COMP_RC"
 		(at 165.1 139.7 270)
@@ -3042,7 +3042,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "845d0c54-14bf-4c60-8c7d-e1288425612e")
+		(uuid "ce2fa84d-a946-40fa-927c-367ad937ae18")
 	)
 	(label "BUCK_COMP_RC"
 		(at 180.34 132.08 90)
@@ -3052,7 +3052,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "885ef428-bd87-4fa3-b68a-5a92e9e38341")
+		(uuid "5a0b5584-13b2-4d1e-bfd2-9cb9e04d8679")
 	)
 	(label "BUCK_COMP"
 		(at 195.58 132.08 90)
@@ -3062,7 +3062,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "800ee7f3-c4aa-481b-ba98-aa7f14f3dadd")
+		(uuid "f2f9f98e-63a1-4d29-9051-359b9e7da7d3")
 	)
 	(label "BUCK_FB"
 		(at 210.82 139.7 270)
@@ -3072,7 +3072,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e33148da-84aa-42ca-b506-f6d8898a8685")
+		(uuid "b46c0094-ee35-4e67-b23b-6d993f480fff")
 	)
 	(label "BUCK_FB"
 		(at 226.06 132.08 90)
@@ -3082,7 +3082,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d7514b9b-c55b-4b7a-81f2-1a4fda32a179")
+		(uuid "71af973b-e7b3-472a-a8eb-6ac656cd3481")
 	)
 	(text "+3.3VA (ferrite) feeds MCU VDDA / VREF+"
 		(exclude_from_sim no)
@@ -3093,7 +3093,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "eba5eacf-c348-4d47-83ac-b36c71328e7a")
+		(uuid "4b7d5c7d-8833-4035-b363-2673b34eee9e")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x05")
@@ -3106,7 +3106,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "63a41583-2baf-49df-8238-52892625866b")
+		(uuid "9d34b296-64f2-5059-9f9a-3be766fc3183")
 		(property "Reference" "J101"
 			(at 33.02 57.15 0)
 			(effects
@@ -3160,19 +3160,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e1cda9c-84ab-4690-8f36-fa0804b9e174")
+			(uuid "5458d55e-8a91-4996-b0d4-2ad586cdafab")
 		)
 		(pin "2"
-			(uuid "3c049124-4c00-4055-a4b6-f8316722f039")
+			(uuid "4c4d2091-fb32-4eb0-95cb-d8a58114fb1b")
 		)
 		(pin "3"
-			(uuid "149fa620-1685-45c6-841d-32dafe166770")
+			(uuid "af895d2e-bd2f-4324-af14-53afd060914b")
 		)
 		(pin "4"
-			(uuid "01ecc0dc-c223-4d3c-99c3-089009881037")
+			(uuid "c0aadd3c-e195-4e15-a0d1-e1d9aade5047")
 		)
 		(pin "5"
-			(uuid "8be7de18-742c-460b-ba79-4dd6c70c4b6f")
+			(uuid "2b0b0d8c-80d7-4143-af4f-78e1ca308abc")
 		)
 		(instances
 			(project "office-io-main"
@@ -3193,7 +3193,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ca130203-93a5-4997-8a95-7e2baf0bd2a5")
+		(uuid "72850c5c-fc34-4d9e-8115-58e584493a2a")
 		(property "Reference" "#PWR001"
 			(at 38.1 57.15 0)
 			(effects
@@ -3239,7 +3239,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a346ba0-21ff-4dd9-987c-4ad82dc7d095")
+			(uuid "063a3bb4-7c9b-4de2-979f-91336281bbd3")
 		)
 		(instances
 			(project "office-io-main"
@@ -3252,7 +3252,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 62.23 90)
+		(at 35.56 57.15 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3260,9 +3260,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a601ae89-5c60-4a4c-ac08-46cf52dd5c9c")
+		(uuid "cf8170e2-e685-4818-b375-faa700de73f9")
 		(property "Reference" "#PWR002"
-			(at 38.1 59.69 0)
+			(at 38.1 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3271,7 +3271,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 65.73 0)
+			(at 35.56 60.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3279,7 +3279,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 62.23 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3288,7 +3288,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 62.23 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3297,7 +3297,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 62.23 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3306,7 +3306,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa6e6548-d675-47fe-bbe4-33affd5fae21")
+			(uuid "133f0aab-872e-49cf-bca6-b5c8776a392a")
 		)
 		(instances
 			(project "office-io-main"
@@ -3319,7 +3319,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 35.56 59.69 270)
+		(at 35.56 57.15 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3327,9 +3327,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1506e53a-3a77-441b-8c96-918e1728371a")
+		(uuid "30c13957-4521-491f-b890-d653a813a463")
 		(property "Reference" "#FLG003"
-			(at 38.1 57.15 0)
+			(at 38.1 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3338,7 +3338,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 35.56 63.19 0)
+			(at 35.56 60.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3347,7 +3347,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 59.69 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3356,7 +3356,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 59.69 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3365,7 +3365,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 35.56 59.69 0)
+			(at 35.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3374,7 +3374,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c858a7f-5414-4d61-a95f-c1a2d50a5de9")
+			(uuid "8579953f-7547-45be-a47c-807811e47267")
 		)
 		(instances
 			(project "office-io-main"
@@ -3387,7 +3387,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 35.56 64.77 270)
+		(at 35.56 54.61 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3395,9 +3395,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0db961a2-5e8c-4ca4-8b0a-aac6a3a2071e")
+		(uuid "48c7478d-4a02-448a-a347-c5e406b56a14")
 		(property "Reference" "#FLG004"
-			(at 38.1 62.23 0)
+			(at 38.1 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3406,7 +3406,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 35.56 68.27 0)
+			(at 35.56 58.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3415,7 +3415,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 64.77 0)
+			(at 35.56 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3424,7 +3424,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 64.77 0)
+			(at 35.56 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3433,7 +3433,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 35.56 64.77 0)
+			(at 35.56 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3442,7 +3442,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b857657-e77c-44e4-a1b4-f9e726e540ce")
+			(uuid "eb029fc1-d2a5-4b1b-ae43-ba38a1676a61")
 		)
 		(instances
 			(project "office-io-main"
@@ -3463,7 +3463,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0885c7ef-80dd-4da7-85ac-23ad662d8538")
+		(uuid "d60f98e9-6d31-53fc-a430-8c6aa02a94c8")
 		(property "Reference" "D101"
 			(at 57.15 46.99 0)
 			(effects
@@ -3526,10 +3526,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1dd1242d-f6ff-4dd2-8053-18558d9e3f59")
+			(uuid "7715f30f-e3ac-49d2-aa2c-fad856114a72")
 		)
 		(pin "2"
-			(uuid "8a854413-4db7-49c2-a3bb-535d345d2c32")
+			(uuid "698e28ff-ecd3-4e75-b507-cb6d560aee8a")
 		)
 		(instances
 			(project "office-io-main"
@@ -3550,7 +3550,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cfadb77d-c894-4c47-9bd3-0bfbaa7deb8b")
+		(uuid "f62472fd-d783-48e9-a0a8-5419245f7369")
 		(property "Reference" "#PWR005"
 			(at 60.96 46.99 0)
 			(effects
@@ -3596,7 +3596,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6008506d-9fbc-4c3d-a872-0885ef09b1c7")
+			(uuid "c09713fe-b6cf-486d-8429-4b0b15946e90")
 		)
 		(instances
 			(project "office-io-main"
@@ -3617,7 +3617,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "739582ae-4a04-4683-901b-9e29fa43495f")
+		(uuid "18eaac52-86a0-5d2f-b041-00b1de85a6c9")
 		(property "Reference" "F101"
 			(at 72.39 46.99 0)
 			(effects
@@ -3680,10 +3680,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "09eda434-a79d-476c-bea0-d8a58adf0d50")
+			(uuid "0500c0a5-b60c-4e56-90a7-4f5fe5058286")
 		)
 		(pin "2"
-			(uuid "675304e6-781a-434c-bf4d-c36f71c2ea57")
+			(uuid "b5754c14-a994-4564-8343-f7178dfb236c")
 		)
 		(instances
 			(project "office-io-main"
@@ -3704,7 +3704,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "800cc6e4-cb83-4795-8e4d-cffd5e7ab798")
+		(uuid "69d2eec6-123f-53be-a6f1-4b19dcf2cbc4")
 		(property "Reference" "D102"
 			(at 87.63 46.99 0)
 			(effects
@@ -3767,10 +3767,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e0b7c41-789a-4eea-bc74-487c871c72d6")
+			(uuid "264fd365-7d7c-46ce-8534-1848a065dde2")
 		)
 		(pin "2"
-			(uuid "fb417790-b253-432d-825d-a8afb194537f")
+			(uuid "c76c3527-ca1d-4500-849d-040a589d694a")
 		)
 		(instances
 			(project "office-io-main"
@@ -3791,7 +3791,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3be70f68-f61f-4600-9a67-bfcfc1633371")
+		(uuid "d1568f94-846c-44df-9450-74f42bc788be")
 		(property "Reference" "#PWR006"
 			(at 83.82 46.99 0)
 			(effects
@@ -3837,7 +3837,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb23684c-a395-4040-9b74-fd493d39dc05")
+			(uuid "3d4238f8-eb67-4d2f-8398-e6b211c7bad8")
 		)
 		(instances
 			(project "office-io-main"
@@ -3858,7 +3858,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8bb8609e-20e2-4151-826e-46b3e7de4cd7")
+		(uuid "ae6ee3ea-0986-4733-8dc2-5866605b8e5f")
 		(property "Reference" "#FLG007"
 			(at 83.82 46.99 0)
 			(effects
@@ -3905,7 +3905,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "941f68e9-bae0-4227-a69f-c8f63a6c6e8e")
+			(uuid "97f9c2aa-2625-4b58-a561-ea7485361129")
 		)
 		(instances
 			(project "office-io-main"
@@ -3926,7 +3926,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "eb9d4f7a-060d-4561-b998-341f4413be99")
+		(uuid "d343dde4-bc2d-5d92-90be-bcc6f4e1b83b")
 		(property "Reference" "C101"
 			(at 102.87 46.99 0)
 			(effects
@@ -3989,10 +3989,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7ecfe4f7-4365-4c64-94ff-7354fc2fe3a3")
+			(uuid "75481f36-79e8-415d-abf7-718fe338b50b")
 		)
 		(pin "2"
-			(uuid "98014409-e737-4406-af8a-c2a1f0166efb")
+			(uuid "25bce652-fc2c-44e9-93da-44cd1999494e")
 		)
 		(instances
 			(project "office-io-main"
@@ -4013,7 +4013,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b39e0a24-2c98-4e05-8b07-a408810bc20b")
+		(uuid "1629cb05-70e7-4276-b24a-072f7d5e69a3")
 		(property "Reference" "#PWR008"
 			(at 102.87 43.18 0)
 			(effects
@@ -4059,7 +4059,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "18e45869-0d28-49d1-a127-f18edb05d2a4")
+			(uuid "8b434d15-5172-4e2e-9f75-e8abe2852850")
 		)
 		(instances
 			(project "office-io-main"
@@ -4080,7 +4080,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ee1179d3-3297-4b30-b680-a88d5f22ecfd")
+		(uuid "c7dabb95-c133-47bf-a885-83f48a19110f")
 		(property "Reference" "#PWR009"
 			(at 102.87 50.8 0)
 			(effects
@@ -4126,7 +4126,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "85f60502-8123-475f-8993-e406095524a7")
+			(uuid "6f00d0dc-481f-4cb1-af7e-df7ae0102112")
 		)
 		(instances
 			(project "office-io-main"
@@ -4147,7 +4147,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "10510378-18b8-4be9-94af-e465ac8c456d")
+		(uuid "bd5e181e-e044-5e76-b02d-1231950ede24")
 		(property "Reference" "C102"
 			(at 118.11 46.99 0)
 			(effects
@@ -4210,10 +4210,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b04c4bb-1173-4cee-ba75-ca62261ab682")
+			(uuid "18d2ea7b-93dc-4900-a7d3-cdb8200afe5e")
 		)
 		(pin "2"
-			(uuid "2c7cd139-9646-4ec6-993d-38d99101d78a")
+			(uuid "8b0271c1-df93-44cd-b7a9-86516f2ab599")
 		)
 		(instances
 			(project "office-io-main"
@@ -4234,7 +4234,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "55a7344c-998f-4760-9d5d-002cb0d22bfd")
+		(uuid "6e027b68-8e71-40ea-a879-b10e0b72ecfe")
 		(property "Reference" "#PWR010"
 			(at 118.11 43.18 0)
 			(effects
@@ -4280,7 +4280,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e52836b-ae8e-4124-8704-64b58ba2302a")
+			(uuid "3c092682-b32c-4324-899b-cc33a43033a3")
 		)
 		(instances
 			(project "office-io-main"
@@ -4301,7 +4301,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "88aac018-0562-4ba3-8f72-6cf75b4c6898")
+		(uuid "8032849e-d522-45ce-8549-55f711294169")
 		(property "Reference" "#PWR011"
 			(at 118.11 50.8 0)
 			(effects
@@ -4347,7 +4347,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "99188d8b-2420-40f5-ad73-784d640602cd")
+			(uuid "e47a447c-a7c0-45bd-b300-3ea67882fe3d")
 		)
 		(instances
 			(project "office-io-main"
@@ -4368,7 +4368,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "adc779d3-d1f5-4685-baf8-7f8ed2510d8e")
+		(uuid "46f60e77-da24-557c-9f64-22e833d2c851")
 		(property "Reference" "C103"
 			(at 133.35 46.99 0)
 			(effects
@@ -4431,10 +4431,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f60200da-a17d-4286-b957-771f213a819a")
+			(uuid "1ebb5aae-3758-42a1-9756-3464b4dd6f8e")
 		)
 		(pin "2"
-			(uuid "c090e3c4-f0d9-463d-9ffe-f94d66d5f6e3")
+			(uuid "1b89b1c3-e9af-4743-ae71-56f9810cf523")
 		)
 		(instances
 			(project "office-io-main"
@@ -4455,7 +4455,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ca4e9440-a377-4393-bec0-880d2d444fe4")
+		(uuid "ce51a307-4f24-4895-a885-546c962d5cde")
 		(property "Reference" "#PWR012"
 			(at 133.35 43.18 0)
 			(effects
@@ -4501,7 +4501,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac6e441c-6bc2-4d6a-b597-87b30976e49d")
+			(uuid "e736eeff-1ea1-4cff-8f30-44a6658aebdc")
 		)
 		(instances
 			(project "office-io-main"
@@ -4522,7 +4522,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3bc3bc5e-007c-42cc-a1fb-9acbf25bf7bc")
+		(uuid "ead305d9-0d94-4964-af15-bcb33a3a2d56")
 		(property "Reference" "#PWR013"
 			(at 133.35 50.8 0)
 			(effects
@@ -4568,7 +4568,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "369ccfe3-fa66-4df6-8acc-4e3ca7ef03df")
+			(uuid "04d638f8-c610-4cb4-8766-f05cc50f1843")
 		)
 		(instances
 			(project "office-io-main"
@@ -4589,7 +4589,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "49a91d90-4d97-419e-8a4d-fc5ac64bf933")
+		(uuid "303363a5-ec8e-504d-889b-f8254b4f50ab")
 		(property "Reference" "C104"
 			(at 57.15 72.39 0)
 			(effects
@@ -4652,10 +4652,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4c59f7e2-e689-4499-aa46-bb4c6f24b5e8")
+			(uuid "52e8d80f-8a73-4979-b617-5570c843feeb")
 		)
 		(pin "2"
-			(uuid "233eadae-686b-48c9-bfd2-0d892aea1acd")
+			(uuid "b10bd38c-405a-46a0-b8d8-9cb93533b81d")
 		)
 		(instances
 			(project "office-io-main"
@@ -4676,7 +4676,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1dde4548-63fa-4649-8d95-05c743fcf1f3")
+		(uuid "7b6c42b9-87a2-405d-94dd-7c949c3978db")
 		(property "Reference" "#PWR014"
 			(at 57.15 76.2 0)
 			(effects
@@ -4722,7 +4722,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d8c13756-cf45-49b0-9ad9-b176de2f74d4")
+			(uuid "38ff73d6-7fc7-463e-b6b2-1cbd55941335")
 		)
 		(instances
 			(project "office-io-main"
@@ -4743,7 +4743,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d56b82af-e744-4337-8587-7e3dc9154c06")
+		(uuid "198bbb73-e756-5eb1-8dbc-69fc03a25a7d")
 		(property "Reference" "R101"
 			(at 72.39 72.39 0)
 			(effects
@@ -4806,10 +4806,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d9942392-28c1-4b32-80f5-eb9865a91882")
+			(uuid "325a3469-ea95-48e7-b756-3ff76ce3c6c3")
 		)
 		(pin "2"
-			(uuid "97862955-87cb-425c-ab9e-aa69459a2149")
+			(uuid "15d7396a-b51c-4faf-a51c-b96e6f4692a7")
 		)
 		(instances
 			(project "office-io-main"
@@ -4830,7 +4830,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3b39ea16-341f-4681-95d1-d7b7e3c2ffb1")
+		(uuid "d284a23d-6920-485d-ae57-34c78e5f9e91")
 		(property "Reference" "#PWR015"
 			(at 72.39 76.2 0)
 			(effects
@@ -4876,7 +4876,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "39fc7da2-958a-40c0-9132-5210cff4f0aa")
+			(uuid "694127b6-afd3-4d6b-b5b2-b010988f8bfa")
 		)
 		(instances
 			(project "office-io-main"
@@ -4897,7 +4897,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "533b339f-0345-4f0f-8c07-61d1904fdd26")
+		(uuid "c007c687-8315-5971-b5f8-3a549031455b")
 		(property "Reference" "R102"
 			(at 87.63 72.39 0)
 			(effects
@@ -4960,10 +4960,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f9582de-7487-43d8-9720-03878cfd8967")
+			(uuid "c193a1ed-9c76-4910-98b1-f913483e4bb4")
 		)
 		(pin "2"
-			(uuid "9a4cc905-75ce-4a5c-8ca5-e4357c684cfd")
+			(uuid "a6473bbc-88bf-4f34-90b7-6e849fc46296")
 		)
 		(instances
 			(project "office-io-main"
@@ -4984,7 +4984,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f123e513-4c40-404d-802b-ec96ba0959b3")
+		(uuid "bf910637-4039-49ca-bfef-bb386af86ae1")
 		(property "Reference" "#PWR016"
 			(at 87.63 68.58 0)
 			(effects
@@ -5030,7 +5030,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "58ae6852-e12a-4810-a580-14eea32e87dc")
+			(uuid "5a7ceba9-f267-4b6a-b558-0f017bee2481")
 		)
 		(instances
 			(project "office-io-main"
@@ -5051,7 +5051,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "defe6663-7e14-4d30-a0b3-4054dd8c3159")
+		(uuid "22b47eea-65ef-539e-9301-d4ca61e7d7eb")
 		(property "Reference" "R103"
 			(at 102.87 72.39 0)
 			(effects
@@ -5114,10 +5114,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6653df72-ebc0-4e59-9025-61cd2e56206e")
+			(uuid "2be76d50-895b-4476-a419-1097245a6b6d")
 		)
 		(pin "2"
-			(uuid "0b6434bf-7875-48f7-92d7-144b6dff5927")
+			(uuid "c65e4fab-e24f-4d26-965c-d8d2712b0511")
 		)
 		(instances
 			(project "office-io-main"
@@ -5138,7 +5138,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "07f5d3ac-63bf-4a34-ada1-ccb2b4474877")
+		(uuid "20560052-8680-4a63-b977-896f87041f79")
 		(property "Reference" "#PWR017"
 			(at 102.87 76.2 0)
 			(effects
@@ -5184,7 +5184,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e17583b2-ee8e-4465-963c-5279662da4ef")
+			(uuid "61c0ce4c-74c9-4c1e-a75a-812fe2e9b599")
 		)
 		(instances
 			(project "office-io-main"
@@ -5205,7 +5205,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e92681fd-305c-4fbd-a24a-ebfed3ae091c")
+		(uuid "d3765f24-c171-530e-9e9d-985c3edb793c")
 		(property "Reference" "C105"
 			(at 118.11 72.39 0)
 			(effects
@@ -5268,10 +5268,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "57d4ef8c-b36c-43f2-990b-e72b649e4037")
+			(uuid "11fcde94-50cf-4fff-b0f5-82a9504e2a51")
 		)
 		(pin "2"
-			(uuid "74dc6079-ce34-40f0-a309-8c3b9452d64e")
+			(uuid "5dbb7d49-c466-463f-ae6e-4a438972f072")
 		)
 		(instances
 			(project "office-io-main"
@@ -5292,7 +5292,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5fc107f2-4c24-4ab5-9699-c0f0c9185b84")
+		(uuid "89f28914-5a43-490e-81a2-3c034ca655ba")
 		(property "Reference" "#PWR018"
 			(at 118.11 76.2 0)
 			(effects
@@ -5338,7 +5338,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b7783eae-d115-4983-b372-d0ec696038ee")
+			(uuid "891a6d4d-0c3f-4b99-a2ee-2f3260cd8e42")
 		)
 		(instances
 			(project "office-io-main"
@@ -5359,7 +5359,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6b22ce39-1249-45d0-ad94-ec5282a9a2a3")
+		(uuid "54f212d9-2045-5a47-8d4f-00a5ab099b79")
 		(property "Reference" "U101"
 			(at 201.93 67.31 0)
 			(effects
@@ -5422,31 +5422,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "af98ac4e-4460-41c7-8ff4-69fea64d0d56")
+			(uuid "bcc9662e-c5af-411c-85b5-339f556367ca")
 		)
 		(pin "2"
-			(uuid "64cf1792-d5ef-4d77-9d15-138e4b5ff8fc")
+			(uuid "44ec0cac-876b-40cd-b1de-4d1411d12544")
 		)
 		(pin "3"
-			(uuid "69fd2a7e-21dd-4891-ba14-186a6f416811")
+			(uuid "f7caa8ef-a006-4b93-a130-1719f1738627")
 		)
 		(pin "4"
-			(uuid "68e1a400-57b5-4d70-9b44-645b465153fa")
+			(uuid "d3d54519-1c0b-4a10-a687-14f1787ef841")
 		)
 		(pin "5"
-			(uuid "80f88df6-9f42-415c-b403-23049c152cd9")
+			(uuid "566aa94b-b274-428e-b8bb-c6ea04698283")
 		)
 		(pin "6"
-			(uuid "658b8287-f136-4b43-bdfc-7e1091bf0305")
+			(uuid "8a5e55e7-e70c-43a9-828e-87b71de971eb")
 		)
 		(pin "7"
-			(uuid "3bbca8f0-e4e9-4011-9416-6c3a9c40acf0")
+			(uuid "7d6689e3-c051-4cf8-a3eb-423a761d484c")
 		)
 		(pin "8"
-			(uuid "4e52da01-ebe7-41b0-a89c-7b13c7acd0f9")
+			(uuid "f7fa917e-8b06-44dd-8ca8-ce05abbf32ab")
 		)
 		(pin "9"
-			(uuid "7ba9f2b5-d7a0-4a05-9bd3-a568aba0add6")
+			(uuid "bce4ae16-20ac-429d-83c3-4664323f4757")
 		)
 		(instances
 			(project "office-io-main"
@@ -5467,7 +5467,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4dfd1aea-e37e-4b03-9521-749eb19d69d9")
+		(uuid "554d666e-3cd6-4727-8f05-fb9bd58fcdd2")
 		(property "Reference" "#PWR019"
 			(at 191.77 62.23 0)
 			(effects
@@ -5513,7 +5513,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "afc5e7a5-09fc-4906-90bc-015e02891bae")
+			(uuid "9179316a-7a2f-43e9-bfd6-d96724d509b9")
 		)
 		(instances
 			(project "office-io-main"
@@ -5534,7 +5534,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f005aad0-a617-4d40-b776-4ae61d2a1053")
+		(uuid "f377139a-0de6-43c4-87b7-d058fa2df16b")
 		(property "Reference" "#PWR020"
 			(at 199.39 80.01 0)
 			(effects
@@ -5580,7 +5580,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f88270b-01b1-4309-aab5-981412d31e11")
+			(uuid "f42ce16e-84f2-4479-9b0d-ccae61c4a60e")
 		)
 		(instances
 			(project "office-io-main"
@@ -5601,7 +5601,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "325695c7-74e0-4010-a105-fc1e284a3e4c")
+		(uuid "8b36bd9f-a3f9-4772-84c9-8776e3477f4c")
 		(property "Reference" "#PWR021"
 			(at 201.93 80.01 0)
 			(effects
@@ -5647,7 +5647,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "310354e1-47fc-4c8d-8e10-bfb5150b9acf")
+			(uuid "3fc0709f-2bbb-44f1-9f12-cef5e775e2a3")
 		)
 		(instances
 			(project "office-io-main"
@@ -5668,7 +5668,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a0b8be5c-be57-4d75-bb3f-3c5fad341303")
+		(uuid "c249f20f-b0ec-5c62-ad8f-e3afb7a36b2b")
 		(property "Reference" "C106"
 			(at 152.4 107.95 0)
 			(effects
@@ -5731,10 +5731,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "880c1b5f-6c4f-4cc0-b09b-2c7e450ce8f9")
+			(uuid "1700a03a-01e4-49fe-bf72-efd77d284f0a")
 		)
 		(pin "2"
-			(uuid "3be51d39-3ca4-40e0-822b-e48e409d4cf8")
+			(uuid "9a3978ab-3e62-400f-9cae-88f3bed6bc92")
 		)
 		(instances
 			(project "office-io-main"
@@ -5755,7 +5755,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9b123971-cff0-4ccc-b609-8e572b6ab86d")
+		(uuid "edf5a1a6-0bb0-4de4-bc16-561c10cd647e")
 		(property "Reference" "#PWR022"
 			(at 152.4 104.14 0)
 			(effects
@@ -5801,7 +5801,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ea9de03-b94a-4b2b-8f95-4f697af77146")
+			(uuid "f85dc776-34fd-4a20-9e54-7b27d4817498")
 		)
 		(instances
 			(project "office-io-main"
@@ -5822,7 +5822,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "bc9bf658-2666-499d-bede-d02c548d71f7")
+		(uuid "4fd04b3e-fd3f-49cf-98ae-07f48b2bbe82")
 		(property "Reference" "#PWR023"
 			(at 152.4 111.76 0)
 			(effects
@@ -5868,7 +5868,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e204cce-80c3-43ac-b36a-6b85ad0e6ab7")
+			(uuid "191cba99-bf9b-4f44-ae50-6b05cd61d2d1")
 		)
 		(instances
 			(project "office-io-main"
@@ -5889,7 +5889,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "545d282c-adc9-4c36-b3d1-ba315a525f51")
+		(uuid "ff226730-19d2-5487-b162-ae6bd55fbdde")
 		(property "Reference" "C107"
 			(at 167.64 107.95 0)
 			(effects
@@ -5952,10 +5952,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1179f4d6-c789-4a7e-8965-c21603b13785")
+			(uuid "5b331bed-806a-43b6-82d1-e91431809d13")
 		)
 		(pin "2"
-			(uuid "8d6f3235-7c3c-45d8-85ec-d16854134771")
+			(uuid "e0e90739-78c8-4c0b-8a99-02e8cf86da3e")
 		)
 		(instances
 			(project "office-io-main"
@@ -5976,7 +5976,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9443ba3f-6fd7-4cc6-affc-a45055284429")
+		(uuid "3350252f-4f44-4e8c-9f68-fde30ed98cb8")
 		(property "Reference" "#PWR024"
 			(at 167.64 104.14 0)
 			(effects
@@ -6022,7 +6022,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d34eb25-c80b-40ec-a30a-5d56f9f5c6f5")
+			(uuid "cd0ebcd6-1cf6-4615-8aca-fe73df472a62")
 		)
 		(instances
 			(project "office-io-main"
@@ -6043,7 +6043,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ce4d812f-bf3b-49d3-a06d-3699c67bb57d")
+		(uuid "e28733ee-eeb1-4b4c-b7a7-f18e89e3e84f")
 		(property "Reference" "#PWR025"
 			(at 167.64 111.76 0)
 			(effects
@@ -6089,7 +6089,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "82032e53-4faa-438f-83c3-3d9c87b6e303")
+			(uuid "17c0f771-e64c-4ade-ad43-f9bda9f3bc7d")
 		)
 		(instances
 			(project "office-io-main"
@@ -6110,7 +6110,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4363f987-eaa3-401e-9f4b-44ac8010eec2")
+		(uuid "16ee8f9e-1eaa-509f-aa5c-c10cbf173778")
 		(property "Reference" "C108"
 			(at 182.88 107.95 0)
 			(effects
@@ -6173,10 +6173,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c1a0729-a2b8-4afc-8057-9f4f850cb3ef")
+			(uuid "28dad5dc-fdfa-41b6-a9b5-8c9eef4e67f7")
 		)
 		(pin "2"
-			(uuid "f6462b7d-0427-42c2-80ec-6288466ade16")
+			(uuid "ba14397a-2553-4518-8656-a180fc636291")
 		)
 		(instances
 			(project "office-io-main"
@@ -6197,7 +6197,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "430fb3d2-0188-4c15-bf21-a788110105ac")
+		(uuid "45e56943-ddf9-4e1e-9c3b-beb786d6681c")
 		(property "Reference" "#PWR026"
 			(at 182.88 104.14 0)
 			(effects
@@ -6243,7 +6243,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1be3b28a-c26d-480e-b992-6efc9918a076")
+			(uuid "488708cc-dc74-49f0-85da-ce654ef26723")
 		)
 		(instances
 			(project "office-io-main"
@@ -6264,7 +6264,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "58dffd3b-4159-4c73-b5c5-1bde960f79cf")
+		(uuid "89a6c2ed-8a98-4541-b34c-8735d5d26f70")
 		(property "Reference" "#PWR027"
 			(at 182.88 111.76 0)
 			(effects
@@ -6310,7 +6310,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "44d6b5ab-417b-4ba7-8111-b4258e6e2fc4")
+			(uuid "79b9b797-08ac-415e-8a67-61afc5c2bb65")
 		)
 		(instances
 			(project "office-io-main"
@@ -6331,7 +6331,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "425f8ddb-6993-4125-902a-2067bddda827")
+		(uuid "18abfe33-4584-5236-a58d-6a4c6d547c29")
 		(property "Reference" "R104"
 			(at 198.12 107.95 0)
 			(effects
@@ -6394,10 +6394,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3da87e0d-2d84-472f-8dc1-6dfb9b4f62ab")
+			(uuid "80cb44c3-52d3-4d0e-8df6-1849ce2bf9fa")
 		)
 		(pin "2"
-			(uuid "027b5bea-ffa3-42e0-8f80-ee9bcc484acf")
+			(uuid "c48bbb29-d384-4a90-997e-a303fa8fb476")
 		)
 		(instances
 			(project "office-io-main"
@@ -6418,7 +6418,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fb32d310-be6f-4528-848e-abcc40fa5a68")
+		(uuid "bef558d0-6453-4075-9a44-558808c8c5e7")
 		(property "Reference" "#PWR028"
 			(at 198.12 104.14 0)
 			(effects
@@ -6464,7 +6464,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce3e848f-8102-4d95-b82a-334265467a12")
+			(uuid "d2b97a00-be9d-4a25-afcb-beaee86ee235")
 		)
 		(instances
 			(project "office-io-main"
@@ -6485,7 +6485,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "da36560a-d81a-4fab-92af-f3118be7dc70")
+		(uuid "13006e7a-19d7-5a79-8e80-a368ebe4e4aa")
 		(property "Reference" "R105"
 			(at 213.36 107.95 0)
 			(effects
@@ -6548,10 +6548,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c392709c-4811-4f18-8ef3-97e65c71be49")
+			(uuid "74dae7d7-f476-4b66-ab36-6966e22ddd20")
 		)
 		(pin "2"
-			(uuid "ae7ddd16-e290-4a29-ae17-5f83f68ea2fa")
+			(uuid "299c9a4c-9d68-4a92-be6f-872adb478010")
 		)
 		(instances
 			(project "office-io-main"
@@ -6572,7 +6572,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "142ec414-9e08-43be-a1d9-72f524e7ea04")
+		(uuid "7dff85af-5867-4429-9042-d186b486b9a0")
 		(property "Reference" "#PWR029"
 			(at 213.36 111.76 0)
 			(effects
@@ -6618,7 +6618,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eaf2ece5-ac9f-4bbe-bc73-9b708125c0fb")
+			(uuid "af48375a-09db-470d-92cc-d2cec6b997a6")
 		)
 		(instances
 			(project "office-io-main"
@@ -6639,7 +6639,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3dff5824-195c-491f-b0df-ed7b340c68a0")
+		(uuid "47c3d19b-e319-57e5-8ac0-60eb58dcc95a")
 		(property "Reference" "R106"
 			(at 228.6 107.95 0)
 			(effects
@@ -6702,10 +6702,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "56ce407d-f18f-414f-99ee-4dcf989b4b82")
+			(uuid "060d2b06-a96e-41a4-9e31-40fe91585464")
 		)
 		(pin "2"
-			(uuid "1fc61eef-6f5e-4ea1-adfd-6056ea6304e6")
+			(uuid "eaca0a0a-31af-40b1-a1a3-fb29dec34b49")
 		)
 		(instances
 			(project "office-io-main"
@@ -6726,7 +6726,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7049088f-2956-44b5-b72b-529b7629cbe3")
+		(uuid "c6055611-a212-4861-a9a7-baa570e3791c")
 		(property "Reference" "#PWR030"
 			(at 228.6 111.76 0)
 			(effects
@@ -6772,7 +6772,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b61dcb21-a66c-4d3c-a21b-0301715bb905")
+			(uuid "514a7489-c077-4713-a71e-e309de4d970d")
 		)
 		(instances
 			(project "office-io-main"
@@ -6793,7 +6793,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "074d1495-e30c-49c8-8ed0-f5eb6e9df0e7")
+		(uuid "0f7406ec-ab0c-56c5-baa5-7a8e2dde397f")
 		(property "Reference" "C109"
 			(at 243.84 107.95 0)
 			(effects
@@ -6856,10 +6856,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4617e929-5d9c-4906-a0ca-07f275223314")
+			(uuid "6c11b403-92ab-4540-bb3b-62d94739fe09")
 		)
 		(pin "2"
-			(uuid "4d12b298-15a8-49a9-9ad5-b85b7d9b1f52")
+			(uuid "3aa9f767-c982-4840-8493-03f857b8dcfe")
 		)
 		(instances
 			(project "office-io-main"
@@ -6880,7 +6880,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d31c4a4b-7177-473e-a8e4-5af4a5a58fd0")
+		(uuid "795796fa-2f16-59fd-95ed-5a6f80824786")
 		(property "Reference" "D103"
 			(at 259.08 107.95 0)
 			(effects
@@ -6943,10 +6943,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc86c381-30f4-448d-b676-d6fc54f3169e")
+			(uuid "dff1ea6e-8b4d-4029-95b3-8182d353c251")
 		)
 		(pin "2"
-			(uuid "e470e5a9-8795-419c-9003-92d64c0cfad0")
+			(uuid "914184ac-7892-4f2e-aefb-763ccba4bf0a")
 		)
 		(instances
 			(project "office-io-main"
@@ -6967,7 +6967,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7ef356a3-89f6-4e6f-aeeb-eb4829cad2e5")
+		(uuid "8562a22c-30ed-4c77-a0f2-8e9ef5a3569e")
 		(property "Reference" "#PWR031"
 			(at 262.89 107.95 0)
 			(effects
@@ -7013,7 +7013,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f919f686-752e-4265-b140-8f6bdebc688b")
+			(uuid "8aead12d-bf8e-40a0-9afc-85bd3170fcda")
 		)
 		(instances
 			(project "office-io-main"
@@ -7034,7 +7034,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1f7f3bdf-f8f5-4d91-81d9-9f751ea23312")
+		(uuid "48b75f2b-63ba-5d04-9482-8fc7c194bc14")
 		(property "Reference" "L101"
 			(at 152.4 133.35 0)
 			(effects
@@ -7088,10 +7088,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ff9b2df-ed72-4c40-a0e5-2ad09508898c")
+			(uuid "5d44ee11-64d8-44f6-b496-4fd4f450691c")
 		)
 		(pin "2"
-			(uuid "b686e1ba-0bed-4b50-a475-7ce5e97c1cde")
+			(uuid "42ccd72b-0241-4d18-9d1f-667192c96880")
 		)
 		(instances
 			(project "office-io-main"
@@ -7112,7 +7112,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "bd26253b-503b-440c-9084-b1b74d267fd2")
+		(uuid "dd689dd3-7a24-4c2a-8358-2634e08a9284")
 		(property "Reference" "#PWR032"
 			(at 152.4 137.16 0)
 			(effects
@@ -7158,7 +7158,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d71dbf87-12aa-4d8e-a608-c760995c9c31")
+			(uuid "b4f4759c-4765-448c-9e1f-0b48a10585d8")
 		)
 		(instances
 			(project "office-io-main"
@@ -7179,7 +7179,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "49723541-f1f7-4d2f-aa38-2584485c6f8e")
+		(uuid "4ebe7535-ff2d-5a95-9769-258b044f79e9")
 		(property "Reference" "R107"
 			(at 167.64 133.35 0)
 			(effects
@@ -7242,10 +7242,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec339890-57e8-436a-95b9-202513019373")
+			(uuid "01698f37-d18d-4499-ad7d-c786c95d7e3c")
 		)
 		(pin "2"
-			(uuid "afd766a1-f704-46b8-9004-6ddea75cff5d")
+			(uuid "054cab78-69f6-4e00-9885-4d72e1a156a5")
 		)
 		(instances
 			(project "office-io-main"
@@ -7266,7 +7266,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5fdb7083-fb8a-46aa-b70d-d222820c3929")
+		(uuid "30cbd056-6a60-53d3-b6b6-833909b16caf")
 		(property "Reference" "C110"
 			(at 182.88 133.35 0)
 			(effects
@@ -7329,10 +7329,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "407f402e-d726-4771-9dfc-9135fc9931fa")
+			(uuid "854e1add-2c3f-4ff5-a898-08c501c209a4")
 		)
 		(pin "2"
-			(uuid "69e87c9b-ad10-416e-927a-dbafba3c954c")
+			(uuid "8839a492-a465-4b03-9b13-955882901fd6")
 		)
 		(instances
 			(project "office-io-main"
@@ -7353,7 +7353,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "08b55ede-e4de-4fc3-97f4-5b639b13573c")
+		(uuid "4edbe058-6491-48a8-8fcf-efd8076d38d1")
 		(property "Reference" "#PWR033"
 			(at 182.88 137.16 0)
 			(effects
@@ -7399,7 +7399,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "342f2087-fa9c-4b6b-bec9-7656ff0068bb")
+			(uuid "b89f91fd-d649-4a26-bb18-82cdb8169008")
 		)
 		(instances
 			(project "office-io-main"
@@ -7420,7 +7420,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "39d0798d-425f-4660-a177-b64755aa451d")
+		(uuid "a9ea165d-05f6-52c1-b5a0-265f24af5959")
 		(property "Reference" "C111"
 			(at 198.12 133.35 0)
 			(effects
@@ -7483,10 +7483,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "43da1c77-ddcc-497c-886a-ce23d59e24aa")
+			(uuid "c44925f5-85b5-4af6-9fc9-b56080d7e066")
 		)
 		(pin "2"
-			(uuid "db5d1af8-46db-4dc3-bdfb-886e273c3ad5")
+			(uuid "da253770-86d6-410f-83ed-9c59ee1b91c3")
 		)
 		(instances
 			(project "office-io-main"
@@ -7507,7 +7507,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "739e82f5-b700-4db3-8405-fe7cd759babc")
+		(uuid "52e9e129-4d75-48a7-a689-123a36d92f22")
 		(property "Reference" "#PWR034"
 			(at 198.12 137.16 0)
 			(effects
@@ -7553,7 +7553,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5287dace-a80b-4580-942c-ab0b356afe64")
+			(uuid "d3459cfd-aff8-4c1d-bd0f-1b6f4f2245d9")
 		)
 		(instances
 			(project "office-io-main"
@@ -7574,7 +7574,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f355f22e-50c6-4c53-91a3-c4da3b09dfcb")
+		(uuid "92af6631-c0bc-53e3-9b91-77c10afde150")
 		(property "Reference" "R108"
 			(at 213.36 133.35 0)
 			(effects
@@ -7637,10 +7637,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d2016f6b-da2c-4014-a7a6-2af86074b115")
+			(uuid "5b958090-a6ba-49c7-9a52-dc683e0216e3")
 		)
 		(pin "2"
-			(uuid "885eec18-75cb-4e8c-9e1f-46a3bbd4193c")
+			(uuid "2d4fd573-22a4-4c5f-9b60-be0a3aaf316e")
 		)
 		(instances
 			(project "office-io-main"
@@ -7661,7 +7661,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9ac51c9c-f8d8-440e-99fc-4821f682cd2a")
+		(uuid "9bf717b9-dae2-437d-8311-11268e635b4d")
 		(property "Reference" "#PWR035"
 			(at 213.36 129.54 0)
 			(effects
@@ -7707,7 +7707,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c8438ce-bb07-4472-bc16-358375df30b9")
+			(uuid "778cd1b0-96df-4c4e-b6d7-5555185b7bc5")
 		)
 		(instances
 			(project "office-io-main"
@@ -7728,7 +7728,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "38833f56-735a-4537-a396-5a2fa35942b6")
+		(uuid "4aa5bf22-23cf-5938-af95-f81f2f158f6a")
 		(property "Reference" "R109"
 			(at 228.6 133.35 0)
 			(effects
@@ -7791,10 +7791,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9178cdc5-d981-4050-89af-c015a4cad78d")
+			(uuid "f486d6eb-8c24-4a13-bc4d-4976dae269e2")
 		)
 		(pin "2"
-			(uuid "821e9442-86a4-4822-84f9-237ca67f67d6")
+			(uuid "0786ff78-507f-4398-899c-a76c5fa90cde")
 		)
 		(instances
 			(project "office-io-main"
@@ -7815,7 +7815,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b6ea73d5-f2e0-424c-ad27-e1710334291f")
+		(uuid "9a67f33f-1c57-4731-958d-836d1c9f78fd")
 		(property "Reference" "#PWR036"
 			(at 228.6 137.16 0)
 			(effects
@@ -7861,7 +7861,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "baedf65a-e785-4900-85b6-b40b66123659")
+			(uuid "b6676460-8cbe-49af-a511-1d0497154e58")
 		)
 		(instances
 			(project "office-io-main"
@@ -7882,7 +7882,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dec00cb7-5c8c-4b1f-9148-041ac5bea086")
+		(uuid "e452541b-011c-56c9-8a5b-bd39233a46d5")
 		(property "Reference" "C112"
 			(at 243.84 133.35 0)
 			(effects
@@ -7945,10 +7945,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d2c750ac-7a1e-42a4-8cbb-946ccf5fc8fd")
+			(uuid "c77be7e8-dfc8-47ec-a15a-b04e1bc8e9c4")
 		)
 		(pin "2"
-			(uuid "e076bafc-4641-431a-b2fb-9e64a3a3a5ed")
+			(uuid "8842d27b-22d1-454d-9d26-f9d95318489b")
 		)
 		(instances
 			(project "office-io-main"
@@ -7969,7 +7969,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0dd3667e-f7cb-4e26-9c67-a87e99a513db")
+		(uuid "2438b517-88c9-4ee0-aaf9-c785842cd136")
 		(property "Reference" "#PWR037"
 			(at 243.84 129.54 0)
 			(effects
@@ -8015,7 +8015,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9957aadd-02c5-4e6c-a08a-d3a96efbe998")
+			(uuid "6e520539-a49b-458f-b06b-446c83f0f956")
 		)
 		(instances
 			(project "office-io-main"
@@ -8036,7 +8036,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b6133c27-891d-44c6-bd79-092b39ad4fa9")
+		(uuid "fdf50375-8f96-42ad-b7d0-d2496780a468")
 		(property "Reference" "#PWR038"
 			(at 243.84 137.16 0)
 			(effects
@@ -8082,7 +8082,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7525b301-4c86-4acd-a182-0ad2b86f59ef")
+			(uuid "4da1924d-f14c-4174-b612-1e163d3dfab0")
 		)
 		(instances
 			(project "office-io-main"
@@ -8103,7 +8103,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8e0f0f62-b218-45e6-99a8-29d2fb7a4b8e")
+		(uuid "a60cea23-7fd5-4f6e-b5d6-1ac789f4b1e3")
 		(property "Reference" "#FLG039"
 			(at 243.84 129.54 0)
 			(effects
@@ -8150,7 +8150,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a415de60-66e5-4bd0-973c-ff73b3f8e1fb")
+			(uuid "727d0d72-8ba6-4b41-a436-1aa7a272edfd")
 		)
 		(instances
 			(project "office-io-main"
@@ -8171,7 +8171,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6dbb4dda-3e2e-431c-9289-749ecfe88bc5")
+		(uuid "e1c92e25-f565-57ef-8ad9-d480397533bb")
 		(property "Reference" "C113"
 			(at 259.08 133.35 0)
 			(effects
@@ -8234,10 +8234,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e6c7f0ea-e3b8-4988-b94c-942ecd4c5337")
+			(uuid "02487083-dd5e-4f82-9b91-51a96c713e08")
 		)
 		(pin "2"
-			(uuid "fe2f7029-6ed5-41fb-9936-167c343802dc")
+			(uuid "ee6586b7-72dd-4af1-9c90-e43dae5bcad5")
 		)
 		(instances
 			(project "office-io-main"
@@ -8258,7 +8258,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b111e23b-e0ae-45f2-a380-d39fa7fbc063")
+		(uuid "ccb07798-a16e-4e2d-b0e5-8c34ba41f59d")
 		(property "Reference" "#PWR040"
 			(at 259.08 129.54 0)
 			(effects
@@ -8304,7 +8304,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d88aae57-8dbc-4ef0-a304-085ce5da9beb")
+			(uuid "af0ca2bb-9136-430b-91f4-6a65cc4ba6cb")
 		)
 		(instances
 			(project "office-io-main"
@@ -8325,7 +8325,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "65dbe073-97f7-403a-b81d-987860010fe1")
+		(uuid "80ddb818-de78-4b9e-adb2-1b3a06d04214")
 		(property "Reference" "#PWR041"
 			(at 259.08 137.16 0)
 			(effects
@@ -8371,7 +8371,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a41c4ad6-ed85-49c8-b936-ad545786e1d1")
+			(uuid "67d0db12-22c3-4fbb-abba-7336204e5c10")
 		)
 		(instances
 			(project "office-io-main"
@@ -8392,7 +8392,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7878ad35-c762-45e7-9805-e11b4bc7f8ee")
+		(uuid "eab46a93-da66-5179-b5ab-c4c0987a1fde")
 		(property "Reference" "C114"
 			(at 152.4 158.75 0)
 			(effects
@@ -8455,10 +8455,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "da685537-8aba-46a0-aabc-3047832b7328")
+			(uuid "eef8afc9-3da5-46b5-9bad-83b4955c0d14")
 		)
 		(pin "2"
-			(uuid "3f6990bd-6f99-4432-be85-09283b982f98")
+			(uuid "b1e17079-e6e9-415f-8389-dd37aada374c")
 		)
 		(instances
 			(project "office-io-main"
@@ -8479,7 +8479,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e7703ade-f4db-49d1-ba2c-433e566e2f3e")
+		(uuid "7d063e4c-c9ee-49e3-8452-e3b1d131e8b0")
 		(property "Reference" "#PWR042"
 			(at 152.4 154.94 0)
 			(effects
@@ -8525,7 +8525,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "81d90cba-750a-44e2-b464-252a35c64c53")
+			(uuid "fbca31cb-25cc-43ea-b305-ce19c13ba543")
 		)
 		(instances
 			(project "office-io-main"
@@ -8546,7 +8546,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "87d6b04f-cc87-478f-869c-ccf207e0e439")
+		(uuid "41ef257a-88b1-4c67-9f5f-5f3cd40a77de")
 		(property "Reference" "#PWR043"
 			(at 152.4 162.56 0)
 			(effects
@@ -8592,7 +8592,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a09e73d2-5c92-4cf2-8af1-673c90aca00a")
+			(uuid "c773d29d-27f9-428f-96b9-7572104ae464")
 		)
 		(instances
 			(project "office-io-main"
@@ -8613,7 +8613,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "38ac79ab-98f5-4413-bb2e-d05778526b41")
+		(uuid "2d1358ee-e041-5b69-9209-58b3f5ea3064")
 		(property "Reference" "FB101"
 			(at 167.64 158.75 0)
 			(effects
@@ -8676,10 +8676,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "44d323b5-b8c2-4a97-97ed-b0db962e240b")
+			(uuid "0ed274b0-1215-4286-9679-2d09a6f1780e")
 		)
 		(pin "2"
-			(uuid "733da41b-3b2e-4bc5-9fa8-7164d8b66c90")
+			(uuid "c0d275f0-a878-490a-a04a-a0fc2f0be82b")
 		)
 		(instances
 			(project "office-io-main"
@@ -8700,7 +8700,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "48e10733-3241-4ac3-b3a3-ce13b31c5878")
+		(uuid "f59944e1-de6c-4ace-aa18-fbc788a1a085")
 		(property "Reference" "#PWR044"
 			(at 167.64 154.94 0)
 			(effects
@@ -8746,7 +8746,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bfcdf799-19d6-4e8e-b1b9-f42bddcefa3a")
+			(uuid "a3583625-9fc3-4e99-9be3-694da7514535")
 		)
 		(instances
 			(project "office-io-main"
@@ -8767,7 +8767,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "10445e7d-fed1-44df-81b6-9c2f8deb25ca")
+		(uuid "e30c6d08-09fe-44c0-91cc-8d334da34314")
 		(property "Reference" "#PWR045"
 			(at 167.64 162.56 0)
 			(effects
@@ -8813,7 +8813,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a34302b-b86f-4f81-b89c-d2392b56a62a")
+			(uuid "9e4e32ac-a101-4902-a6e4-696e549a35af")
 		)
 		(instances
 			(project "office-io-main"
@@ -8834,7 +8834,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "237486ac-9cc7-40d1-8aaa-40c820c5db62")
+		(uuid "db8fb302-617a-4aca-b165-fa6429f6f77e")
 		(property "Reference" "#FLG046"
 			(at 167.64 162.56 0)
 			(effects
@@ -8881,7 +8881,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8837c68-d894-4c5d-bb51-35470411550e")
+			(uuid "508e69a7-46df-4989-8435-ed789bcc46ed")
 		)
 		(instances
 			(project "office-io-main"
@@ -8902,7 +8902,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "76fe5f0b-acf0-4fc4-ab27-f1e0c0310341")
+		(uuid "1534a244-a062-5130-b25d-4d4de5f50a2b")
 		(property "Reference" "C115"
 			(at 182.88 158.75 0)
 			(effects
@@ -8965,10 +8965,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "72b12467-8cb5-47a8-bdec-121702bf8e66")
+			(uuid "498e534e-a815-4da1-b52a-fc5c8d7b886e")
 		)
 		(pin "2"
-			(uuid "aaea9819-062c-4235-bbcd-304943ada179")
+			(uuid "4068402b-81e1-4476-80e1-21425ba4c880")
 		)
 		(instances
 			(project "office-io-main"
@@ -8989,7 +8989,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "54f0df39-7a60-4030-9bd3-22f7a31251d6")
+		(uuid "dec6495f-d1d9-4dcc-84f1-0e51acaed968")
 		(property "Reference" "#PWR047"
 			(at 182.88 154.94 0)
 			(effects
@@ -9035,7 +9035,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f80b292-4478-477e-be0a-0b060389c279")
+			(uuid "838b31b4-ffba-437a-a2ea-8355e5651a30")
 		)
 		(instances
 			(project "office-io-main"
@@ -9056,7 +9056,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1c066fb9-93fc-4324-b1b7-db7648027e94")
+		(uuid "683d4405-a685-4d15-afdb-64f686352836")
 		(property "Reference" "#PWR048"
 			(at 182.88 162.56 0)
 			(effects
@@ -9102,7 +9102,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb9d5b5d-215a-4dd5-a5c9-2d92e6a0300d")
+			(uuid "fc58f131-a64c-4e62-ba46-4a5f7d85c70e")
 		)
 		(instances
 			(project "office-io-main"
@@ -9123,7 +9123,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "02de6a6a-ba5d-4306-b346-b3c3923e404f")
+		(uuid "14447095-28a0-5166-b27c-e9dcb601cf84")
 		(property "Reference" "C116"
 			(at 198.12 158.75 0)
 			(effects
@@ -9186,10 +9186,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1271b11-f37d-4032-ba78-863d4b9bb239")
+			(uuid "57ca3c80-d6c5-49e6-bd34-c9ceafcdaa1a")
 		)
 		(pin "2"
-			(uuid "ff5c1901-e8e5-4e2b-9b6d-9c91d6744b94")
+			(uuid "1352b085-4bbf-47a7-9eec-0aa2913b7759")
 		)
 		(instances
 			(project "office-io-main"
@@ -9210,7 +9210,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c6cf634e-9140-4c6f-82c9-a05fe2f3bfdf")
+		(uuid "e9e00fef-69c6-49ac-bf3d-33ef937e8054")
 		(property "Reference" "#PWR049"
 			(at 198.12 154.94 0)
 			(effects
@@ -9256,7 +9256,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "88315323-8b78-43a6-8d7a-10dbead31134")
+			(uuid "2de28678-9adb-4348-9990-abdde4a8509b")
 		)
 		(instances
 			(project "office-io-main"
@@ -9277,7 +9277,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8c1e4d8f-58a8-4257-8706-523455841163")
+		(uuid "57ec6c00-e8cb-48ee-99d1-ab6fba0e240c")
 		(property "Reference" "#PWR050"
 			(at 198.12 162.56 0)
 			(effects
@@ -9323,7 +9323,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bed95ace-3813-4fc3-8fd3-7a9dfb2e140c")
+			(uuid "aab72e5f-dbe4-4c9c-aa96-9766921efc29")
 		)
 		(instances
 			(project "office-io-main"

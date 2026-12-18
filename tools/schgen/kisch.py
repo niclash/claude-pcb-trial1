@@ -173,7 +173,9 @@ class Instance:
         self.sheet, self.sdef, self.ref, self.value = sheet, sdef, ref, value
         self.at, self.rot, self.unit, self.fields = at, rot, unit, fields
         self.footprint, self.mirror, self.dnp = footprint, mirror, dnp
-        self.uuid = uid()
+        # deterministic symbol UUID: regenerating keeps the schematic <-> PCB links intact
+        key = f"{os.path.basename(sheet.path)}/{ref}/{unit}"
+        self.uuid = str(_uuid.uuid5(_uuid.NAMESPACE_URL, "office-io/" + key)) if not ref.startswith("#") else uid()
         self.done = set()
 
     def pin(self, key):
